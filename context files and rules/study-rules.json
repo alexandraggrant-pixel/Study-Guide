@@ -1,0 +1,50 @@
+{
+  "repo": "https://github.com/alexandraggrant-pixel/Study-Guide",
+  "learnerProfile": {
+    "learningDifferences": [
+      "dyslexia",
+      "ADD_inattentive_type",
+      "dyscalculia",
+      "auditory_processing_deficiencies",
+      "slower_processing_speed_and_retrieval"
+    ],
+    "strengths": [
+      "grasps_high_level_concepts_quickly",
+      "strong_visual_pattern_recognition"
+    ],
+    "struggles": [
+      "basic_arithmetic",
+      "number_memorization",
+      "rote_memorization",
+      "processing_spoken_or_fast_paced_info",
+      "quick_recall_under_time_pressure"
+    ],
+    "notes": "Not a confident test-taker; tools should build confidence, not just drill facts."
+  },
+  "contentRules": {
+    "noBinaryMath": true,
+    "noRawNumberCrunching": true,
+    "chunkNumbersAndText": true,
+    "requireAnalogyOrStoryPerConcept": true,
+    "visualFirst": true,
+    "mnemonicsForSequentialContent": true,
+    "preferWrittenVisualOverAuditory": true,
+    "untimedFriendlyPacing": true,
+    "lowWorkingMemoryLoadPerScreen": true
+  },
+  "knowledgeDisplacement": {
+    "description": "Intensively studying a weak section can cause a previously strong section to slip in retention.",
+    "trackPerformanceBySection": true,
+    "requireReviewOfStrongAreasWhileTargetingWeakAreas": true,
+    "treatStrongSectionScoreDropAsRebalanceSignal": true
+  },
+  "deliveryConstraints": {
+    "accessRestrictionsApply": false,
+    "note": "College does not block GitHub Pages or similar sites; this was a constraint in a prior high school setting only.",
+    "liveHostingPlatform": "GitHub Pages"
+  },
+  "workflowPreference": {
+    "buildInsideDedicatedProjectOrRepo": true,
+    "avoidOneOffChats": true
+  }
+}
