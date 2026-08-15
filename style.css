@@ -16,16 +16,43 @@
   --ink: #2B2A28;
   --ink-soft: #635F58;
 
-  /* class accents — spread around the wheel, muted, no neon */
-  --c-cfs: #C17A72;   /* dusty rose  — CFS 200 */
-  --c-cj:  #4A6C8C;   /* denim slate — CJ 200 */
-  --c-mth: #3F8F7A;   /* pine teal   — MTH 130 */
-  --c-mus: #7B5EA7;   /* plum violet — MUS 142 */
-  --c-soc: #C99A3A;   /* marigold    — SOC 200H */
-  --c-uni: #6E8B5A;   /* moss green  — UNI 100 */
+  /* class accents — matched to each class's Outlook calendar category */
+  --c-cfs: #2E6B2E;   /* forest green      — CFS 200 */
+  --c-cj:  #8C2F2F;   /* dark red / brick  — CJ 200 */
+  --c-mth: #A85A2E;   /* rust / burnt orange — MTH 130 */
+  --c-mus: #5B4E96;   /* indigo / purple   — MUS 142 */
+  --c-soc: #8F6A0C;   /* mustard gold (deepened from Outlook's #B8860B for AA text contrast) — SOC 200H */
+  --c-uni: #4A7A9D;   /* steel blue        — UNI 100 */
+
+  /* foreground color for text/icons sitting on top of a solid accent fill */
+  --on-accent: #FFFFFF;
 
   --radius: 14px;
   --shadow: 0 1px 2px rgba(43,42,40,0.04), 0 6px 20px rgba(43,42,40,0.06);
+}
+
+/* ---------- dark mode ----------
+   Accent colors are a separate tuning pass, not the light-mode hexes
+   reused — each is lightened/desaturated so it stays legible as text
+   against a near-black surface and still passes AA against --on-accent
+   as a button fill. */
+:root[data-theme="dark"] {
+  --bg: #161514;
+  --surface: #201F1B;
+  --border: #3A382F;
+  --ink: #F0ECE3;
+  --ink-soft: #B8B3A6;
+
+  --c-cfs: #5FA35F;
+  --c-cj:  #D2685F;
+  --c-mth: #D98A54;
+  --c-mus: #9086C9;
+  --c-soc: #D9A83D;
+  --c-uni: #7DAEC9;
+
+  --on-accent: #17161B;
+
+  --shadow: 0 1px 2px rgba(0,0,0,0.35), 0 6px 20px rgba(0,0,0,0.5);
 }
 
 * { box-sizing: border-box; }
@@ -44,6 +71,7 @@ body {
   font-size: 18px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 h1, h2, h3, .display {
@@ -142,7 +170,7 @@ a { color: inherit; }
   font-size: 15px;
   letter-spacing: 0.03em;
   color: var(--accent, var(--ink));
-  background: color-mix(in srgb, var(--accent, var(--ink)) 12%, white);
+  background: color-mix(in srgb, var(--accent, var(--ink)) 16%, var(--surface));
   display: inline-block;
   padding: 4px 10px;
   border-radius: 999px;
@@ -163,7 +191,7 @@ a { color: inherit; }
   font-weight: 600;
   font-size: 15px;
   text-decoration: none;
-  color: white;
+  color: var(--on-accent);
   background: var(--accent, var(--ink));
   padding: 11px 16px;
   border-radius: 10px;
@@ -207,3 +235,34 @@ footer.note {
 }
 .coming-soon h3 { font-size: 18px; margin-bottom: 8px; }
 .coming-soon p { color: var(--ink-soft); margin: 0; font-size: 16px; }
+
+/* ---------- theme toggle ---------- */
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.theme-toggle:hover { border-color: var(--ink-soft); }
+
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.theme-toggle .icon-sun { display: none; }
+.theme-toggle .icon-moon { display: block; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
