@@ -1,0 +1,97 @@
+# CLAUDE.md
+
+Context file for Claude Code sessions working in this repo. Read this first.
+
+## What this repo is
+
+Personal, ongoing study guide site for Fred, a college student. Each class
+gets its own subfolder with a study guide; a root `index.html` links out to
+all of them. Hosted live via GitHub Pages.
+
+**Repo:** `alexandraggrant-pixel/Study-Guide`
+**Live site:** `https://alexandraggrant-pixel.github.io/Study-Guide/`
+
+## Read before doing any content or design work
+
+This repo has a hard-required learner profile and content rulebook. Read
+both files in full before writing, styling, or restructuring anything:
+
+- `context files and rules/CONTENT_GUIDELINES.md` — the human-readable
+  version: learner profile, hard content rules, the knowledge-displacement
+  rule, format/delivery constraints
+- `context files and rules/study-rules.json` — same rules, structured, for
+  quick programmatic reference
+
+These aren't nice-to-haves. Things like visual-first layout, no dense
+number-crunching, chunked low-working-memory screens, untimed pacing, and
+strong contrast/focus-visible states are non-negotiable design constraints,
+not style preferences. When in doubt, re-check those files rather than
+guessing.
+
+## Repo structure
+
+```
+/
+├── index.html              ← homepage, cards linking to every class
+├── style.css                ← shared design system (fonts, colors, layout)
+├── context files and rules/
+│   ├── CONTENT_GUIDELINES.md
+│   └── study-rules.json
+├── cfs-200/index.html       ← Intro to CFS
+├── cj-200/index.html        ← Intro to Criminal Justice
+├── mth-130/index.html       ← College Algebra
+├── mus-142/index.html       ← Music in Society
+├── soc-200h/index.html      ← Understanding Society Hon (CT)
+└── uni-100/index.html       ← Freshman First Class
+```
+
+Each class folder's `index.html` is currently a "coming soon" stub until
+material starts landing from that class. Content structure per guide
+(summaries, key terms, practice questions, etc.) is decided per-class once
+real material exists — don't assume a template that hasn't been agreed on.
+
+## Design system notes
+
+- Fonts: **Atkinson Hyperlegible** (body) + **Lexend** (headings) — both
+  chosen specifically for reading accessibility. Don't swap these without
+  an explicit request.
+- Six accent colors, one per class, consistent from the homepage card
+  through to that class's own page (`--c-cfs`, `--c-cj`, `--c-mth`,
+  `--c-mus`, `--c-soc`, `--c-uni` in `style.css`).
+- No dark mode yet as of this writing — check `style.css` for whether that's
+  changed before assuming light-only.
+
+## Semester turnover
+
+The class list above (`cfs-200`, `cj-200`, `mth-130`, `mus-142`, `soc-200h`,
+`uni-100`) is specific to the current semester — it will change every term
+and should not be treated as permanent. This file's folder list needs a
+manual update whenever classes change, or it'll go stale and mislead future
+sessions.
+
+**Trigger:** if Fred says something like "time to create a new page/pages
+for the new semester," "new semester setup," or similar, walk through this
+checklist rather than just creating a stub folder:
+
+1. Ask which classes are on the schedule this term (code + full name for
+   each)
+2. Ask what should happen to last semester's folders — archive/leave as-is,
+   or delete
+3. Create the new class subfolder(s) following the existing stub pattern
+   (see any current `*/index.html` for the template) and existing accent
+   color system in `style.css` — assign new accent colors for new classes if
+   needed
+4. Add each new class as a card on the homepage (`index.html`)
+5. Update the "Repo structure" class list in *this* file (`CLAUDE.md`) to
+   reflect the new semester
+6. Remind Fred that per-class content structure is still decided in the
+   claude.ai project chat once real material lands — don't build out guide
+   content here, just the stub/scaffold
+
+## Workflow notes
+
+- All repo writes (creating files, editing, committing, pushing) happen
+  through Claude Code, not the claude.ai chat interface.
+- Conceptual planning, content-structure decisions, and reviewing class
+  material happen in the claude.ai project chat first — Claude Code is for
+  execution once a spec is agreed on there.
