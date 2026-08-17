@@ -40,7 +40,7 @@ guessing.
 ├── cfs-200/index.html       ← Intro to CFS
 ├── cj-200/index.html        ← Intro to Criminal Justice
 ├── mth-130/index.html       ← College Algebra
-├── mus-142/index.html       ← Music in Society
+├── the-112/index.html       ← Theatre Appreciation
 ├── soc-200h/index.html      ← Understanding Society Hon (CT)
 └── uni-100/index.html       ← Freshman First Class
 ```
@@ -57,13 +57,13 @@ real material exists — don't assume a template that hasn't been agreed on.
   an explicit request.
 - Six accent colors, one per class, consistent from the homepage card
   through to that class's own page (`--c-cfs`, `--c-cj`, `--c-mth`,
-  `--c-mus`, `--c-soc`, `--c-uni` in `style.css`).
+  `--c-the`, `--c-soc`, `--c-uni` in `style.css`).
 - No dark mode yet as of this writing — check `style.css` for whether that's
   changed before assuming light-only.
 
 ## Semester turnover
 
-The class list above (`cfs-200`, `cj-200`, `mth-130`, `mus-142`, `soc-200h`,
+The class list above (`cfs-200`, `cj-200`, `mth-130`, `the-112`, `soc-200h`,
 `uni-100`) is specific to the current semester — it will change every term
 and should not be treated as permanent. This file's folder list needs a
 manual update whenever classes change, or it'll go stale and mislead future
