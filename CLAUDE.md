@@ -95,3 +95,10 @@ checklist rather than just creating a stub folder:
 - Conceptual planning, content-structure decisions, and reviewing class
   material happen in the claude.ai project chat first — Claude Code is for
   execution once a spec is agreed on there.
+- Default git flow: commit directly to a working branch, then merge
+  straight to `main` and push — no pull request needed unless Fred
+  explicitly asks for one.
+- When Fred states a standing preference like the above ("always do X",
+  "default to Y"), add it to this file (or wherever the relevant context
+  lives) right away rather than relying on chat memory, since sessions
+  don't carry context forward on their own.
