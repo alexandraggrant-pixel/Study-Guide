@@ -138,6 +138,13 @@ checklist rather than just creating a stub folder:
 6. Remind Fred that per-class content structure is still decided in the
    claude.ai project chat once real material lands — don't build out guide
    content here, just the stub/scaffold
+7. **Async / online / lab class check:** for each new class, ask whether
+   it's online or asynchronous. If yes, tell Fred to run the async
+   execution-plan talk from `claude/async_class_playbook.md` in the
+   Marshall Ops project (call times, accountability, Week 0 checklist).
+   If the class teaches a tool (Linux, Python, Git...), check whether a
+   field manual exists for it; if not, offer to create one, and remind
+   him of the capture habit (`history` dump at the end of each lab).
 
 ## Workflow notes
 
