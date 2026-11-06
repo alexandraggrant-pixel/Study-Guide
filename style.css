@@ -24,6 +24,10 @@
   --c-soc: #8F6A0C;   /* mustard gold (deepened from Outlook's #B8860B for AA text contrast) — SOC 200H */
   --c-uni: #4A7A9D;   /* steel blue        — UNI 100 */
 
+  /* field manual accents — permanent, not tied to a semester */
+  --c-linux:  #1F6F6B; /* deep teal — Linux field manual */
+  --c-python: #8A3A6E; /* plum      — Python field manual */
+
   /* foreground color for text/icons sitting on top of a solid accent fill */
   --on-accent: #FFFFFF;
 
@@ -49,6 +53,9 @@
   --c-the: #9086C9;
   --c-soc: #D9A83D;
   --c-uni: #7DAEC9;
+
+  --c-linux:  #5BB8B2;
+  --c-python: #D07FB4;
 
   --on-accent: #17161B;
 
@@ -266,3 +273,86 @@ footer.note {
 .theme-toggle .icon-moon { display: block; }
 :root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
 :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+
+/* ---------- homepage sections ---------- */
+.section-head {
+  margin: 56px 0 6px;
+  font-size: 22px;
+}
+.section-sub {
+  color: var(--ink-soft);
+  font-size: 16px;
+  margin: 0 0 20px;
+}
+.card .card-note {
+  color: var(--ink-soft);
+  font-size: 15px;
+  margin: 0;
+}
+
+/* ---------- field manuals ---------- */
+.mono, .cmd {
+  font-family: 'JetBrains Mono', 'Consolas', 'Menlo', monospace;
+}
+
+.manual-rules {
+  margin-top: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--accent, var(--ink));
+  border-radius: var(--radius);
+  padding: 22px 24px;
+}
+.manual-rules h3 { font-size: 18px; margin-bottom: 10px; }
+.manual-rules ul { margin: 0; padding-left: 22px; }
+.manual-rules li { margin-bottom: 6px; }
+.manual-rules li:last-child { margin-bottom: 0; }
+
+.cmd-card {
+  margin-top: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.cmd-card.template { border-style: dashed; box-shadow: none; }
+
+.cmd-card .cmd-head {
+  background: color-mix(in srgb, var(--accent, var(--ink)) 12%, var(--surface));
+  border-bottom: 1px solid var(--border);
+  padding: 16px 22px;
+}
+.cmd-card .cmd {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--accent, var(--ink));
+  letter-spacing: 0.04em;
+}
+
+.cmd-field {
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--border);
+}
+.cmd-field:last-child { border-bottom: none; }
+
+.field-label {
+  display: block;
+  font-family: 'Lexend', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+.cmd-field p { margin: 0; }
+.cmd-field.placeholder p { color: var(--ink-soft); font-style: italic; }
+
+.cmd-field.warn {
+  background: color-mix(in srgb, #C98A00 12%, var(--surface));
+}
+.cmd-field.broke {
+  background: color-mix(in srgb, #B3403A 9%, var(--surface));
+}

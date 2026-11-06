@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python — Field Manual</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="4"></circle>
+    <line x1="12" y1="2" x2="12" y2="4"></line>
+    <line x1="12" y1="20" x2="12" y2="22"></line>
+    <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+    <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+    <line x1="2" y1="12" x2="4" y2="12"></line>
+    <line x1="20" y1="12" x2="22" y2="12"></line>
+    <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+    <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+  </svg>
+  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+  </svg>
+</button>
+<div class="wrap" style="--accent: var(--c-python);">
+
+  <a class="back-link" href="../../index.html"><span aria-hidden="true">←</span> Home</a>
+
+  <div class="stub-header">
+    <span class="dot-lg"></span>
+    <div>
+      <span class="code-badge">FIELD MANUAL</span>
+      <h1 class="class-title">Python</h1>
+    </div>
+  </div>
+  <p class="section-sub">Syntax, patterns, and the errors that taught you something. Built as you go, kept for good.</p>
+
+  <div class="manual-rules">
+    <h3>How this manual works</h3>
+    <ul>
+      <li>One card per command or concept, in your own words, from what actually happened when you ran it.</li>
+      <li>Organized by tool, never by class or assignment. This manual outlives any one semester.</li>
+      <li>Reference only. No lab answers, graded walkthroughs, screenshots of graded work, or rubric content. This site is public.</li>
+    </ul>
+  </div>
+
+  <!-- CARD TEMPLATE: copy this block for each new entry, remove the "template" and "placeholder" classes, fill in the fields. -->
+  <div class="cmd-card template">
+    <div class="cmd-head"><span class="cmd">command</span></div>
+    <div class="cmd-field placeholder"><span class="field-label">What it does</span><p>In your words, from your notes.</p></div>
+    <div class="cmd-field placeholder"><span class="field-label">Think of it like</span><p>A real-world analogy that makes it stick.</p></div>
+    <div class="cmd-field placeholder"><span class="field-label">Example</span><p class="mono">One real use, exactly as typed.</p></div>
+    <div class="cmd-field broke placeholder"><span class="field-label">What broke</span><p>The mistake you actually made, and why it happened.</p></div>
+    <div class="cmd-field warn placeholder"><span class="field-label">Look-alike warning</span><p>Characters that are easy to swap, like <span class="mono">=</span> vs <span class="mono">==</span>, or <span class="mono">(</span> vs <span class="mono">[</span>.</p></div>
+    <div class="cmd-field placeholder"><span class="field-label">See also</span><p>Related cards here or in the other field manuals.</p></div>
+  </div>
+
+  <div class="coming-soon">
+    <h3>No entries yet</h3>
+    <p>Cards start landing once Python work starts. Messy notes in, clean cards out, reviewed by you before anything goes live.</p>
+  </div>
+
+</div>
+<script src="../../theme.js"></script>
+</body>
+</html>
