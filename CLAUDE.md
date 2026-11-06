@@ -42,13 +42,46 @@ guessing.
 ├── mth-130/index.html       ← College Algebra
 ├── the-112/index.html       ← Theatre Appreciation
 ├── soc-200h/index.html      ← Understanding Society Hon (CT)
-└── uni-100/index.html       ← Freshman First Class
+├── uni-100/index.html       ← Freshman First Class
+└── field-manuals/           ← PERMANENT — see "Field manuals" below
+    ├── linux/index.html
+    └── python/index.html
 ```
 
 Each class folder's `index.html` is currently a "coming soon" stub until
 material starts landing from that class. Content structure per guide
 (summaries, key terms, practice questions, etc.) is decided per-class once
 real material exists — don't assume a template that hasn't been agreed on.
+
+## Field manuals
+
+Living per-tool references (Linux, Python; add Git or others only when
+Fred actually starts using them — no empty shelves). Organized by TOOL,
+never by class or assignment, because they outlive any one semester.
+
+**Permanent:** the semester turnover checklist below does NOT touch
+`field-manuals/`. Never archive, delete, or rename these during turnover.
+
+**Public-repo rule (hard line):** this repo is public. Field manual entries
+are reference material only — what a command does, syntax, Fred's own
+explanations, mistakes and why. NEVER add lab answers, step-by-step
+walkthroughs of graded labs, screenshots of graded work, or rubric content.
+If a note mixes the two, keep the reference part and drop the rest, and
+tell Fred what was dropped.
+
+**Card format** (template block lives in each manual's `index.html`):
+command · What it does · Think of it like (analogy) · Example ·
+What broke · Look-alike warning (dyslexia traps like `-l` vs `-1`) ·
+See also (cross-links between manuals).
+
+**Workflow:**
+1. Fred captures messy notes in the moment and hands them over.
+2. Claude turns them into cards. Substance comes from Fred's notes;
+   Claude handles format, structure and cross-links, and may
+   suggest an analogy when the notes don't have one (Fred approves it).
+3. If a note gets a command wrong, FLAG it to Fred — never silently fix.
+   Catching the wrong mental model is the learning.
+4. Show Fred the finished cards. Push only after he approves.
 
 ## Design system notes
 
