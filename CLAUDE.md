@@ -69,6 +69,19 @@ walkthroughs of graded labs, screenshots of graded work, or rubric content.
 If a note mixes the two, keep the reference part and drop the rest, and
 tell Fred what was dropped.
 
+**Content rules:** every card follows `CONTENT_GUIDELINES.md` in full,
+same as the class guides. How that applies here:
+- One command or concept per card. Never stack several on one card.
+- No number-crunching: anything numeric (e.g. octal permissions like
+  `chmod 755`) gets a visual, pattern-based route such as color-coded
+  read/write/execute boxes, never arithmetic.
+- Mnemonics for anything with an order (flag sequences, argument order).
+- Short chunks, not prose. Written/visual carries the full meaning.
+- Look-alike warnings are a dyslexia aid: always fill that field when a
+  command has an easy-to-swap character or a near-twin command.
+- If a review or quiz mode is ever added, track by section and keep
+  light review of strong sections (knowledge-displacement rule).
+
 **Card format** (template block lives in each manual's `index.html`):
 command · What it does · Think of it like (analogy) · Example ·
 What broke · Look-alike warning (dyslexia traps like `-l` vs `-1`) ·
@@ -76,9 +89,14 @@ See also (cross-links between manuals).
 
 **Workflow:**
 1. Fred captures messy notes in the moment and hands them over.
-2. Claude turns them into cards. Substance comes from Fred's notes;
-   Claude handles format, structure and cross-links, and may
-   suggest an analogy when the notes don't have one (Fred approves it).
+2. Claude turns them into cards. Substance (what it does, example,
+   what broke) comes from Fred's notes; Claude handles format,
+   structure and cross-links.
+   **Analogies are Claude's job:** suggest one for every card, anchored
+   in Fred's own world wherever it fits — live production and broadcast
+   (HerdVision), stage management and run crew, haunt work, and
+   forensics/investigation. A generic analogy only when none of those
+   fit. Fred approves or swaps it during review.
 3. If a note gets a command wrong, FLAG it to Fred — never silently fix.
    Catching the wrong mental model is the learning.
 4. Show Fred the finished cards. Push only after he approves.
