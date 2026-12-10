@@ -43,9 +43,14 @@ guessing.
 ├── the-112/index.html       ← Theatre Appreciation
 ├── soc-200h/index.html      ← Understanding Society Hon (CT)
 ├── uni-100/index.html       ← Freshman First Class
-└── field-manuals/           ← PERMANENT — see "Field manuals" below
-    ├── linux/index.html
-    └── python/index.html
+├── field-manuals/           ← PERMANENT — see "Field manuals" below
+│   ├── linux/index.html
+│   └── python/index.html
+└── secplus/                 ← PERMANENT — see "Certifications: Security+" below
+    ├── index.html           ← hub: 12 lesson cards, domain progress bars
+    ├── lesson01.html …      ← thin shells, one per lesson
+    ├── secplus.css / secplus.js  ← shared lesson engine
+    └── data/                ← course.json + one lessonNN.json per lesson
 ```
 
 Each class folder's `index.html` is currently a "coming soon" stub until
@@ -101,6 +106,50 @@ See also (cross-links between manuals).
    Catching the wrong mental model is the learning.
 4. Show Fred the finished cards. Push only after he approves.
 
+## Certifications: Security+ (`secplus/`)
+
+CompTIA Security+ SY0-701 guide for a ~12-week spring bootcamp. Not a
+semester class.
+
+**Permanent:** the semester turnover checklist does NOT touch `secplus/`.
+Never archive, delete, or rename it during turnover.
+
+**Sources:**
+- Primary: the Moraine Valley LAN 153 course,
+  https://sands-mvcc.github.io/lan153/ (`lessonNN.html`). Follow each
+  lesson's topics, order, terms and activities. Reword everything; never
+  copy its text.
+- Cross-check: the official SY0-701 objectives. Objective items the course
+  never teaches go in clearly labeled "Extra … (objectives cross-check)"
+  sessions at the end of the lesson. Items the course teaches in a later
+  lesson go in that lesson's `later` list (shown under the checklist), not
+  as cards.
+- The cloud environment needs `sands-mvcc.github.io` on its network
+  allowlist to read the source (the personal "Study-Guide" environment has it).
+
+**How it's built:** every lesson page is the same template, rendered by
+`secplus.js` from `data/lessonNN.json`. To add a lesson: write
+`data/lessonNN.json`, copy `lesson01.html` and change its `data-src` and
+`<title>`, then add `"file"` and `"data"` to that lesson in
+`data/course.json` (that turns its hub card from "Coming soon" to active).
+
+**Lesson JSON rules:**
+- Layers per lesson: Big Picture (one analogy story, three ideas) →
+  sessions of ~8–10 concepts → one concept card at a time → mnemonic cards
+  (`"type": "mn"`) for every list or sequence → flip review → untimed
+  check → coverage checklist → "Go deeper" links (read after the cards).
+- Each concept: `term`, `obj`, `group`, `icon`, `meaning` (1–2 short
+  sentences), `analogy` (tied to the lesson's Big Picture story), optional
+  `visual` (diagram), `lookalike`, `covers` (extra checklist terms on the
+  same card), and `q`.
+- **Quiz rule:** in `q.c`, the FIRST choice is always the correct one. The
+  engine shuffles choices on screen.
+- No math, no key-length arithmetic. Numbers only as names (SHA-256).
+- Progress is stored in localStorage key `secplus.v1` (try/catch wrapped):
+  per-concept results roll up to the five exam domains on the hub. A
+  domain that drops from its best score shows a gentle "slipped, mix in a
+  quick review" note (knowledge-displacement rule).
+
 ## Design system notes
 
 - Fonts: **Atkinson Hyperlegible** (body) + **Lexend** (headings) — both
@@ -108,9 +157,11 @@ See also (cross-links between manuals).
   an explicit request.
 - Six accent colors, one per class, consistent from the homepage card
   through to that class's own page (`--c-cfs`, `--c-cj`, `--c-mth`,
-  `--c-the`, `--c-soc`, `--c-uni` in `style.css`).
-- No dark mode yet as of this writing — check `style.css` for whether that's
-  changed before assuming light-only.
+  `--c-the`, `--c-soc`, `--c-uni` in `style.css`). Permanent sections have
+  their own: `--c-linux`, `--c-python`, `--c-sec` (Security+).
+- Dark mode exists: `theme.js` + `:root[data-theme="dark"]` in `style.css`.
+  Every accent has a separately tuned dark value; check AA contrast in both
+  modes when adding one.
 
 ## Semester turnover
 
@@ -128,6 +179,7 @@ checklist rather than just creating a stub folder:
    each)
 2. Ask what should happen to last semester's folders — archive/leave as-is,
    or delete
+   (Leave `field-manuals/` and `secplus/` alone; they are permanent.)
 3. Create the new class subfolder(s) following the existing stub pattern
    (see any current `*/index.html` for the template) and existing accent
    color system in `style.css` — assign new accent colors for new classes if
