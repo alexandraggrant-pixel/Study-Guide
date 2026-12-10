@@ -92,9 +92,9 @@
          "meaning": "The three main goals of security: Confidentiality, Integrity and Availability. Every security decision protects at least one of them.",
          "analogy": "Your house has three jobs: keep strangers from seeing inside, keep your things from being moved or broken, and let your family in whenever they need.",
          "visual": {"ref": "triad"},
-         "q": {"s": "A ransomware gang copies a company's files, scrambles them, and takes the servers offline. Which CIA goals were hit?",
+         "q": {"s": "An attacker copies the customer list, changes prices in the online store, and then knocks the website offline. Which CIA goals were hit?",
                "c": ["All three: confidentiality, integrity and availability", "Only confidentiality", "Only availability", "None of them; this is a non-repudiation problem"],
-               "why": "Copied = confidentiality. Scrambled = integrity. Offline = availability. Real attacks often hit more than one goal."}},
+               "why": "Copied = confidentiality. Changed = integrity. Offline = availability. Real attacks often hit more than one goal."}},
         {"id": "confidentiality", "term": "Confidentiality", "obj": "1.2", "group": "what", "icon": "🔒",
          "meaning": "Only people who are allowed can see the information. It stops data from being exposed or stolen, on purpose or by accident.",
          "analogy": "Curtains closed and the diary locked in a drawer. Only the family sees inside.",
@@ -190,7 +190,7 @@
                "c": ["Authorization", "Authentication", "Accounting", "Integrity"],
                "why": "Login worked, so authentication passed. What it may open is authorization."}},
         {"id": "accounting", "term": "Accounting (audit trail)", "obj": "1.2", "group": "proof", "icon": "🧾",
-         "meaning": "Recording who did what, when, and from where. Logs only count as proof if they are time-synced and stored where attackers can't edit them.",
+         "meaning": "Recording who did what, when, and from where. Logs make much stronger proof when they are time-synced and stored where attackers can't edit them.",
          "analogy": "The visitor sign-in book by the door, kept somewhere visitors can't erase it.",
          "visual": {"ref": "aaa", "hl": 3},
          "q": {"s": "Investigators use central logs to see which account changed a payroll record at 2 a.m. Which AAA step made this possible?",
@@ -276,7 +276,7 @@
          "meaning": "Layering controls from several categories so one failure doesn't expose the asset.",
          "analogy": "Fence, then locked door, then the safe. A burglar has to beat every layer.",
          "visual": {"ref": "layers"},
-         "q": {"s": "A clinic has a firewall and MFA, but lost an unencrypted laptop and had staff fall for phishing. What's the best single thing to fund?",
+         "q": {"s": "A clinic has a firewall and MFA, but lost an unencrypted laptop and had staff fall for phishing. What should it fund next?",
                "c": ["Laptop disk encryption plus phishing training", "A second firewall from another vendor", "Longer minimum passwords", "More cameras in the parking lot"],
                "why": "All its controls were one kind (technical, at the network edge). Adding different layers closes both real gaps."}}
       ]
@@ -339,8 +339,8 @@
                "c": ["Compensating", "Preventive", "Corrective", "Deterrent"],
                "why": "The main control is impossible, so another one stands in for it. That is compensating."}},
         {"type": "mn", "id": "mn-types", "term": "The six types on the timeline", "group": "when",
-         "phrase": "Before: Don't Dare Proceed · During: Detect · After: Correct · Anytime: Compensate",
-         "rows": [["D", "Directive", "before · house rules on the fridge"], ["D", "Deterrent", "before · beware-of-dog sign"], ["P", "Preventive", "before · the door lock"], ["D", "Detective", "during · the camera"], ["C", "Corrective", "after · fix the window"], ["C", "Compensating", "anytime · chain lock as stand-in"]],
+         "phrase": "Before: Don't Dare Proceed · During/after: Detect · After: Correct · Anytime: Compensate",
+         "rows": [["D", "Directive", "before · house rules on the fridge"], ["D", "Deterrent", "before · beware-of-dog sign"], ["P", "Preventive", "before · the door lock"], ["D", "Detective", "during or after · the camera"], ["C", "Corrective", "after · fix the window"], ["C", "Compensating", "anytime · chain lock as stand-in"]],
          "note": "Ask: when does it act? Then match the house picture."},
         {"id": "multi-type", "term": "One control, many types", "obj": "1.1", "group": "when", "icon": "🎛️",
          "meaning": "A single control can serve several types at once. A guard blocks entry (preventive), discourages (deterrent) and watches (detective).",
@@ -446,20 +446,72 @@
       ]
     }
   ],
-  "deeper": [
-    {"label": "Source: Lesson 1 Security Fundamentals (full lesson)", "url": "https://sands-mvcc.github.io/lan153/lesson01.html"},
-    {"label": "Digital Signature Simulator (Topic 1)", "url": "https://sands-mvcc.github.io/lan153/lesson01.html#t1", "note": "sign a message, then tamper with it"},
-    {"label": "Defense-in-Depth Attack Simulator (Topic 2)", "url": "https://sands-mvcc.github.io/lan153/lesson01.html#t2", "note": "defend a clinic on a budget"},
-    {"label": "Incident Timeline Simulator (Topic 3)", "url": "https://sands-mvcc.github.io/lan153/lesson01.html#t3", "note": "name each control type as it fires"},
-    {"label": "Control Category Sort and CIA Triad Scenario Explorer", "url": "https://sands-mvcc.github.io/lan153/lesson01.html#practice", "note": "practice activities"},
-    {"label": "Lesson 1 knowledge check (source)", "url": "https://sands-mvcc.github.io/lan153/lesson01.html#quiz"},
-    {"label": "Activity 1: Principles in Practice (graded)", "url": "https://sands-mvcc.github.io/lan153/activity01.html"},
-    {"label": "Deep dive: CIA Triad & non-repudiation", "url": "https://sands-mvcc.github.io/lan153/lesson01-part01.html"},
-    {"label": "Deep dive: control categories", "url": "https://sands-mvcc.github.io/lan153/lesson01-part02.html"},
-    {"label": "Deep dive: control functional types", "url": "https://sands-mvcc.github.io/lan153/lesson01-part03.html"},
-    {"label": "CIA Triad interactive cube", "url": "https://d2hie3dpn9wvbb.cloudfront.net/cube/cube.html"},
-    {"label": "Non-repudiation & the five pillars", "url": "https://d2hie3dpn9wvbb.cloudfront.net/FivePillars/FivePillars.html"},
-    {"label": "Controls lookup map", "url": "https://d2hie3dpn9wvbb.cloudfront.net/controls/cybersecurity_controls.html"},
-    {"label": "Encryption workbench (Lesson 2 preview)", "url": "https://d2hie3dpn9wvbb.cloudfront.net/encryption/encryption_jedit_6_1.html"}
-  ]
+  "deeper": {
+    "start": [
+      {
+        "label": "Digital Signature Simulator (Topic 1)",
+        "url": "https://sands-mvcc.github.io/lan153/lesson01.html#t1",
+        "note": "sign a message, then tamper with it"
+      },
+      {
+        "label": "Defense-in-Depth Attack Simulator (Topic 2)",
+        "url": "https://sands-mvcc.github.io/lan153/lesson01.html#t2",
+        "note": "defend a clinic on a budget"
+      },
+      {
+        "label": "Incident Timeline Simulator (Topic 3)",
+        "url": "https://sands-mvcc.github.io/lan153/lesson01.html#t3",
+        "note": "name each control type as it fires"
+      },
+      {
+        "label": "Control Category Sort and CIA Triad Scenario Explorer",
+        "url": "https://sands-mvcc.github.io/lan153/lesson01.html#practice",
+        "note": "practice activities"
+      }
+    ],
+    "graded": [
+      {
+        "label": "Activity 1: Principles in Practice",
+        "url": "https://sands-mvcc.github.io/lan153/activity01.html"
+      }
+    ],
+    "more": [
+      {
+        "label": "Source: Lesson 1 Security Fundamentals (full lesson)",
+        "url": "https://sands-mvcc.github.io/lan153/lesson01.html"
+      },
+      {
+        "label": "Lesson 1 knowledge check (source)",
+        "url": "https://sands-mvcc.github.io/lan153/lesson01.html#quiz"
+      },
+      {
+        "label": "Deep dive: CIA Triad & non-repudiation",
+        "url": "https://sands-mvcc.github.io/lan153/lesson01-part01.html"
+      },
+      {
+        "label": "Deep dive: control categories",
+        "url": "https://sands-mvcc.github.io/lan153/lesson01-part02.html"
+      },
+      {
+        "label": "Deep dive: control functional types",
+        "url": "https://sands-mvcc.github.io/lan153/lesson01-part03.html"
+      },
+      {
+        "label": "CIA Triad interactive cube",
+        "url": "https://d2hie3dpn9wvbb.cloudfront.net/cube/cube.html"
+      },
+      {
+        "label": "Non-repudiation & the five pillars",
+        "url": "https://d2hie3dpn9wvbb.cloudfront.net/FivePillars/FivePillars.html"
+      },
+      {
+        "label": "Controls lookup map",
+        "url": "https://d2hie3dpn9wvbb.cloudfront.net/controls/cybersecurity_controls.html"
+      },
+      {
+        "label": "Encryption workbench (Lesson 2 preview)",
+        "url": "https://d2hie3dpn9wvbb.cloudfront.net/encryption/encryption_jedit_6_1.html"
+      }
+    ]
+  }
 }
