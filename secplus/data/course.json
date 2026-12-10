@@ -1,0 +1,23 @@
+{
+  "domains": [
+    {"n": 1, "name": "General Security Concepts", "short": "General Concepts", "weight": 12, "size": "Smallest slice of the exam"},
+    {"n": 2, "name": "Threats, Vulnerabilities & Mitigations", "short": "Threats & Vulns", "weight": 22, "size": "Large slice"},
+    {"n": 3, "name": "Security Architecture", "short": "Architecture", "weight": 18, "size": "Medium slice"},
+    {"n": 4, "name": "Security Operations", "short": "Security Ops", "weight": 28, "size": "Biggest slice of the exam"},
+    {"n": 5, "name": "Security Program Management & Oversight", "short": "Program Mgmt", "weight": 20, "size": "Large slice"}
+  ],
+  "lessons": [
+    {"n": 1, "title": "Security Fundamentals", "domain": 1, "file": "lesson01.html", "data": "data/lesson01.json"},
+    {"n": 2, "title": "Cryptography & PKI", "domain": 1, "file": "lesson02.html", "data": "data/lesson02.json"},
+    {"n": 3, "title": "Threat Actors & Attack Surface", "domain": 2},
+    {"n": 4, "title": "Vulnerabilities & Mitigation", "domain": 2},
+    {"n": 5, "title": "Secure Architecture", "domain": 3},
+    {"n": 6, "title": "Network & Infrastructure Security", "domain": 3},
+    {"n": 7, "title": "Identity & Access Management", "domain": 4},
+    {"n": 8, "title": "Security Operations & Monitoring", "domain": 4},
+    {"n": 9, "title": "Vulnerability Management & Incident Response", "domain": 4},
+    {"n": 10, "title": "Security Governance & Policy", "domain": 5},
+    {"n": 11, "title": "Risk, Third-Party & Assessment", "domain": 5},
+    {"n": 12, "title": "Final Review", "domain": "all"}
+  ]
+}

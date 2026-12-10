@@ -28,6 +28,9 @@
   --c-linux:  #1F6F6B; /* deep teal — Linux field manual */
   --c-python: #8A3A6E; /* plum      — Python field manual */
 
+  /* certification accents — permanent, not tied to a semester */
+  --c-sec: #23408E;    /* navy — Security+ SY0-701 (9.6:1 on surface) */
+
   /* foreground color for text/icons sitting on top of a solid accent fill */
   --on-accent: #FFFFFF;
 
@@ -56,6 +59,8 @@
 
   --c-linux:  #5BB8B2;
   --c-python: #D07FB4;
+
+  --c-sec: #8FA8EE;    /* 7.1:1 on dark surface, 7.7:1 under --on-accent */
 
   --on-accent: #17161B;
 

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security+ SY0-701 — Study Guide</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="secplus.css">
+</head>
+<body class="sp">
+<button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="4"></circle>
+    <line x1="12" y1="2" x2="12" y2="4"></line>
+    <line x1="12" y1="20" x2="12" y2="22"></line>
+    <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+    <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+    <line x1="2" y1="12" x2="4" y2="12"></line>
+    <line x1="20" y1="12" x2="22" y2="12"></line>
+    <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+    <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+  </svg>
+  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+  </svg>
+</button>
+<div class="wrap" style="--accent: var(--c-sec);">
+<main>
+  <a class="back-link" href="../index.html"><span aria-hidden="true">←</span> All guides</a>
+
+  <div class="stub-header">
+    <span class="dot-lg"></span>
+    <div>
+      <span class="code-badge">CERTIFICATION · SY0-701</span>
+      <h1 class="class-title">CompTIA Security+</h1>
+    </div>
+  </div>
+  <p class="lead" style="margin-top:12px">Spring bootcamp guide. Twelve lessons, one per week. Small cards first, then a flip review, then an untimed check.</p>
+
+  <div id="hub">
+    <h2 id="dom-h">Domain progress</h2>
+    <p class="lead">Striped bar = how big that domain is on the exam. Solid bar = how you are doing on the concepts you have checked.</p>
+    <div class="panel" aria-labelledby="dom-h">
+      <div class="domains" id="domains"></div>
+      <div class="slip" id="slip" role="status" hidden></div>
+    </div>
+
+    <h2 id="les-h">Lessons</h2>
+    <p class="lead">Dots under a lesson = its sessions. Filled = checked, half = started.</p>
+    <div class="grid grid-12" id="lessons" aria-labelledby="les-h"></div>
+
+    <h2>Links</h2>
+    <div class="panel">
+      <ul class="link-list">
+        <li><a href="https://sands-mvcc.github.io/lan153/" target="_blank" rel="noopener">Source course: LAN 153 Security Essentials (Moraine Valley CC)</a> · the full lessons, simulators and labs</li>
+        <li><a href="https://www.comptia.org/en-us/certifications/security/" target="_blank" rel="noopener">Official CompTIA Security+ page</a> · download the SY0-701 exam objectives here</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer class="note">All wording here is rewritten for this guide. The source course goes deeper; open it after the cards.</footer>
+</main>
+</div>
+<script src="../theme.js"></script>
+<script src="secplus.js"></script>
+</body>
+</html>
