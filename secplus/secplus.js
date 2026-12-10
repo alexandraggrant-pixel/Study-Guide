@@ -203,6 +203,12 @@
     });
   }
 
+  function linkList(items) {
+    return '<ul class="link-list">' + (items || []).map(function (d) {
+      return '<li><a href="' + esc(d.url) + '" target="_blank" rel="noopener">' + esc(d.label) + '</a>' + (d.note ? ' · ' + esc(d.note) : '') + '</li>';
+    }).join('') + '</ul>';
+  }
+
   function lessonApp(root, L) {
     var state = load();
     var byId = {};       // concept id -> {si, ci, card}
@@ -253,14 +259,16 @@
 
       '<section id="deeper" aria-labelledby="dp-h"><h2 id="dp-h">Go deeper</h2>' +
         '<p class="lead"><strong>Read after the cards.</strong> These go into more detail than you need on a first pass.</p>' +
-        '<div class="panel"><ul class="link-list">' + L.deeper.map(function (d) {
-          return '<li><a href="' + esc(d.url) + '" target="_blank" rel="noopener">' + esc(d.label) + '</a>' + (d.note ? ' · ' + esc(d.note) : '') + '</li>';
-        }).join('') + '</ul></div></section>';
+        '<div class="panel deeper">' +
+          '<h3 class="deeper-h">Start here: simulators and practice</h3>' + linkList(L.deeper.start) +
+          '<h3 class="deeper-h"><span class="tag" style="--c:var(--g6)">Graded</span> Graded work</h3>' + linkList(L.deeper.graded) +
+          '<details class="more"><summary>More: full source lesson, deep dives, outside modules (' + L.deeper.more.length + ' links)</summary>' + linkList(L.deeper.more) + '</details>' +
+        '</div></section>';
 
     var stage = $('#stage', root), live = $('#live', root);
 
     root.querySelectorAll('.modes .btn').forEach(function (b) {
-      b.addEventListener('click', function () { cur.mode = b.getAttribute('data-mode'); cur.quiz = null; draw(); });
+      b.addEventListener('click', function () { cur.mode = b.getAttribute('data-mode'); cur.quiz = null; draw(); showWork(); });
     });
 
     function persist() {
@@ -282,8 +290,7 @@
         b.addEventListener('click', function () {
           cur.si = Number(b.getAttribute('data-si')); cur.mode = 'learn'; cur.quiz = null;
           cur.ci = Math.min(sState(cur.si).i || 0, L.sessions[cur.si].cards.length - 1);
-          persist(); draw();
-          $('#work-h', root).focus();
+          persist(); draw(); showWork();
         });
       });
     }
@@ -294,9 +301,13 @@
       if (c.type === 'mn') {
         return '<article class="panel mnemonic" style="--c:' + base + '" id="c-' + esc(c.id) + '">' +
           '<span class="tag" style="--c:' + base + '">Memory hook · ' + esc(c.term) + '</span>' +
-          '<p class="phrase">' + esc(c.phrase) + '</p>' +
+          '<p class="phrase card-focus" tabindex="-1">' + esc(c.phrase) + '</p>' +
           '<ol class="mn-rows">' + c.rows.map(function (r) {
-            return '<li><span class="letter" aria-hidden="true">' + esc(r[0]) + '</span><span><span class="word">' + esc(r[1]) + '</span>' +
+            if (!Array.isArray(r)) {   // {"divider": "label", "color": "g3"} splits a mnemonic into groups
+              return '<li class="mn-divider" style="--c:' + (r.color ? col(r.color) : base) + '"><span>' + esc(r.divider) + '</span></li>';
+            }
+            var rc = r[3] ? ' style="--c:' + col(r[3]) + '"' : '';
+            return '<li' + rc + '><span class="letter" aria-hidden="true">' + esc(r[0]) + '</span><span><span class="word">' + esc(r[1]) + '</span>' +
               (r[2] ? '<span class="hint">' + esc(r[2]) + '</span>' : '') + '</span></li>';
           }).join('') + '</ol>' + (c.note ? '<p class="dg-cap">' + esc(c.note) + '</p>' : '') + '</article>';
       }
@@ -305,7 +316,7 @@
       return '<article class="panel concept" style="--c:' + base + '" id="c-' + esc(c.id) + '">' +
         '<div class="c-head"><div style="display:flex;flex-wrap:wrap;gap:8px"><span class="tag" style="--c:' + base + '">' + esc(groupLabel(c)) + '</span>' +
         '<span class="tag" style="--c:var(--ink-soft)">Objective ' + esc(c.obj) + '</span></div>' +
-        '<h4 class="c-term display">' + (c.visual && c.icon ? '<span aria-hidden="true">' + esc(c.icon) + '</span> ' : '') + esc(c.term) + '</h4></div>' +
+        '<h4 class="c-term display card-focus" tabindex="-1">' + (c.visual && c.icon ? '<span aria-hidden="true">' + esc(c.icon) + '</span> ' : '') + esc(c.term) + '</h4></div>' +
         '<div class="visual">' + visual + '</div>' +
         '<div class="c-body">' +
           '<div class="field"><span class="field-label">What it means</span><p>' + esc(c.meaning) + '</p></div>' +
@@ -332,15 +343,23 @@
         (atEnd ? '<button class="btn primary" type="button" id="toReview">Cards done: flip review <span aria-hidden="true">→</span></button>'
                : '<button class="btn primary" type="button" id="next">Next <span aria-hidden="true">→</span></button>') + '</div>';
       stage.querySelectorAll('.progress-dots button').forEach(function (b) {
-        b.addEventListener('click', function () { cur.ci = Number(b.getAttribute('data-ci')); drawLearn(); announce(); });
+        b.addEventListener('click', function () { cur.ci = Number(b.getAttribute('data-ci')); drawLearn(); announce(); showCard(); });
       });
       var prev = $('#prev', stage), next = $('#next', stage), tr = $('#toReview', stage);
-      if (prev) prev.addEventListener('click', function () { cur.ci--; drawLearn(); announce(); keepFocus('#prev'); });
-      if (next) next.addEventListener('click', function () { cur.ci++; drawLearn(); announce(); keepFocus(cur.ci === n - 1 ? '#toReview' : '#next'); });
-      if (tr) tr.addEventListener('click', function () { cur.mode = 'review'; draw(); $('#work-h', root).focus(); });
+      if (prev) prev.addEventListener('click', function () { cur.ci--; drawLearn(); announce(); showCard(); });
+      if (next) next.addEventListener('click', function () { cur.ci++; drawLearn(); announce(); showCard(); });
+      if (tr) tr.addEventListener('click', function () { cur.mode = 'review'; draw(); showWork(); });
       drawTabs();
     }
-    function keepFocus(sel) { var el = $(sel, stage) || $('#next', stage) || $('#prev', stage); if (el && !el.disabled) el.focus(); }
+    // After moving to a new item, show its top and put keyboard focus on its heading.
+    function bringIntoView(scrollEl, focusEl) {
+      var reduce = false;
+      try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+      if (scrollEl) scrollEl.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      if (focusEl) focusEl.focus({ preventScroll: true });
+    }
+    function showCard() { bringIntoView($('.card-count', stage), $('.card-focus', stage)); }
+    function showWork() { bringIntoView($('#work', root), $('#work-h', root)); }
     function announce() {
       var c = L.sessions[cur.si].cards[cur.ci];
       live.textContent = 'Card ' + (cur.ci + 1) + ': ' + c.term;
@@ -367,7 +386,7 @@
         });
       });
       $('#flipAll', stage).addEventListener('click', drawReview);
-      $('#toCheck', stage).addEventListener('click', function () { cur.mode = 'check'; draw(); $('#work-h', root).focus(); });
+      $('#toCheck', stage).addEventListener('click', function () { cur.mode = 'check'; draw(); showWork(); });
     }
 
     // ---- untimed check ----
@@ -384,7 +403,7 @@
       if (!Q.order) Q.order = shuffle(c.q.c.map(function (_, i) { return i; }));
       stage.innerHTML = '<div class="panel quiz" style="--c:' + groupColor(c) + '">' +
         '<p class="card-count">Question ' + (Q.i + 1) + ' of ' + Q.list.length + ' · no timer, take your time</p>' +
-        '<p class="stem" id="stem">' + esc(c.q.s) + '</p>' +
+        '<p class="stem" id="stem" tabindex="-1">' + esc(c.q.s) + '</p>' +
         '<ul class="choices" aria-labelledby="stem">' + Q.order.map(function (oi, pos) {
           return '<li><button type="button" class="choice" data-oi="' + oi + '"><span class="ltr" aria-hidden="true">' + 'ABCD'[pos] + '</span>' +
             '<span>' + esc(c.q.c[oi]) + '</span><span class="mark"></span></button></li>';
@@ -412,7 +431,10 @@
         '<p>' + esc(c.q.why) + '</p><p><a href="#c-' + esc(c.id) + '">Look at the ' + esc(c.term) + ' card again</a></p></div>' +
         '<div class="btn-row"><span class="spacer"></span><button class="btn primary" type="button" id="qnext">' + (last ? 'See results' : 'Next question') + ' <span aria-hidden="true">→</span></button></div>';
       var nb = $('#qnext', stage);
-      nb.addEventListener('click', function () { Q.i++; Q.order = null; Q.answered = false; drawCheck(); var f = $('.choice', stage) || $('#res-h', stage); if (f) f.focus(); });
+      nb.addEventListener('click', function () {
+        Q.i++; Q.order = null; Q.answered = false; drawCheck();
+        bringIntoView($('#work', root), $('#stem', stage) || $('#res-h', stage));
+      });
       nb.focus();
     }
     function drawResults() {
@@ -429,9 +451,9 @@
         (cur.si < L.sessions.length - 1 ? '<span class="spacer"></span><button class="btn" type="button" id="nextS">Next session <span aria-hidden="true">→</span></button>' : '') +
         '</div><p class="dg-cap">Scores feed the domain bars on the hub page. <a href="index.html">Go to hub</a></p></div>';
       var r = $('#retry', stage), a = $('#again', stage), ns = $('#nextS', stage);
-      if (r) r.addEventListener('click', function () { startQuiz(true); drawCheck(); });
-      a.addEventListener('click', function () { startQuiz(false); drawCheck(); });
-      if (ns) ns.addEventListener('click', function () { cur.si++; cur.mode = 'learn'; cur.ci = sState(cur.si).i || 0; cur.quiz = null; persist(); draw(); $('#work-h', root).focus(); });
+      if (r) r.addEventListener('click', function () { startQuiz(true); drawCheck(); bringIntoView($('#work', root), $('#stem', stage)); });
+      a.addEventListener('click', function () { startQuiz(false); drawCheck(); bringIntoView($('#work', root), $('#stem', stage)); });
+      if (ns) ns.addEventListener('click', function () { cur.si++; cur.mode = 'learn'; cur.ci = sState(cur.si).i || 0; cur.quiz = null; persist(); draw(); showWork(); });
     }
 
     // ---- coverage checklist ----

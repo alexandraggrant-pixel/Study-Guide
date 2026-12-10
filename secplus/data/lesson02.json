@@ -255,9 +255,9 @@
                "c": ["Transport encryption", "Database encryption", "File encryption", "Full-disk encryption"],
                "why": "Transport encryption covers data in transit. It doesn't stay attached afterward."}},
         {"type": "mn", "id": "mn-levels", "term": "Encryption levels, big to small", "group": "where",
-         "phrase": "House · Floor · Box · Cabinet · Envelope · Truck",
-         "rows": [["💽", "Full disk", "the whole house"], ["🗂️", "Partition / volume", "one floor"], ["📄", "File", "one box you can carry"], ["🗄️", "Database", "the filing cabinet"], ["✉️", "Record / field", "one sealed envelope"], ["🚚", "Transport", "the truck between houses"]],
-         "note": "Narrower = more precise, more keys to manage."}
+         "phrase": "At rest, big to small: House · Floor · Box · Cabinet · Envelope. On the move: Truck.",
+         "rows": [{"divider": "At rest · big to small"}, ["💽", "Full disk", "the whole house"], ["🗂️", "Partition / volume", "one floor"], ["📄", "File", "one box you can carry"], ["🗄️", "Database", "the filing cabinet"], ["✉️", "Record / field", "one sealed envelope"], {"divider": "On the move · a different kind, not a smaller size", "color": "g3"}, ["🚚", "Transport", "the truck between houses", "g3"]],
+         "note": "At rest: narrower = more precise, more keys to manage. On the move: protected only while traveling."}
       ]
     },
     {
@@ -288,7 +288,7 @@
                "c": ["A fake can carry the same fingerprint as the real thing", "It deletes the original file", "It reveals the encryption key", "It slows down the network"],
                "why": "If two inputs share a digest, a forged document or certificate can pass the check."}},
         {"id": "sha2-sha3", "term": "SHA-2 and SHA-3", "obj": "1.4", "group": "prints", "icon": "🧬",
-         "meaning": "Today's approved hash families. SHA-256 (part of SHA-2) is the one you'll see most. SHA-3 is a different design kept as a backup.",
+         "meaning": "Today's approved hash families. SHA-256 (part of SHA-2) is the one you'll see most. SHA-3 is a newer family built a different way, and it's approved too.",
          "analogy": "The fingerprint scanners everyone trusts right now.",
          "covers": ["SHA-256"],
          "q": {"s": "Which is a currently approved hashing algorithm?",
@@ -396,7 +396,7 @@
       "title": "Wax seals and ID cards (signatures & certificates)",
       "cards": [
         {"id": "digital-signature", "term": "Digital signature", "obj": "1.4", "group": "seals", "icon": "✍️",
-         "meaning": "Sign: fingerprint the message, then seal that fingerprint with your private key. Verify: open the seal with your public key and compare fingerprints. It gives authentication, integrity and non-repudiation.",
+         "meaning": "Sign: fingerprint the message, then seal that fingerprint with your private key. Verify: anyone opens the seal with the sender's public key and compares fingerprints. It gives authentication, integrity and non-repudiation.",
          "analogy": "A wax seal from your own signet ring. Anyone can recognize it, and a broken seal shows tampering.",
          "visual": {"ref": "sig"},
          "lookalike": "A signature does not hide the message. Encrypt with the receiver's public key; sign with your own private key.",
@@ -690,33 +690,113 @@
                "c": ["You can recover lost keys, but the escrow copy becomes a target", "It makes keys shorter", "It removes the need for certificates", "It speeds up encryption"],
                "why": "Recoverability vs. one more place to steal keys from."}},
         {"type": "mn", "id": "mn-safes", "term": "Where keys live", "group": "life",
-         "phrase": "Inside · Beside · Cloud · Chip · Friend",
-         "rows": [["🔩", "TPM", "inside one device"], ["🗄️", "HSM", "a separate box beside many systems"], ["☁️", "KMS", "a central (often cloud) service"], ["📱", "Secure enclave", "a walled room in the chip"], ["🏡", "Key escrow", "a spare with a trusted friend"]]}
+         "phrase": "Safe · Vault · Office · Panic room · Neighbor",
+         "rows": [["🔩", "TPM", "small safe bolted inside one device"], ["🗄️", "HSM", "separate vault box for big keys and many systems"], ["☁️", "KMS", "central key office, often in the cloud"], ["📱", "Secure enclave", "panic room inside the processor"], ["🏡", "Key escrow", "spare key with a trusted neighbor"]],
+         "note": "Each one is a different place to keep a key safe."}
       ]
     }
   ],
-  "deeper": [
-    {"label": "Source: Lesson 2 Cryptography & PKI (full lesson)", "url": "https://sands-mvcc.github.io/lan153/lesson02.html"},
-    {"label": "Hash & Salt Lab (Topic 1)", "url": "https://sands-mvcc.github.io/lan153/lesson02.html#t1", "note": "crack, then protect, a password database"},
-    {"label": "TLS 1.3 Handshake Simulator (Topic 2)", "url": "https://sands-mvcc.github.io/lan153/lesson02.html#t2", "note": "optional: it shows small-number math; the cards cover the idea without it"},
-    {"label": "Certificate Chain Validator (Topic 3)", "url": "https://sands-mvcc.github.io/lan153/lesson02.html#t3", "note": "diagnose broken certificates"},
-    {"label": "Cryptography Concept Sort and TLS Certificate Field Analyzer", "url": "https://sands-mvcc.github.io/lan153/lesson02.html#practice", "note": "practice activities"},
-    {"label": "Lesson 2 knowledge check (source)", "url": "https://sands-mvcc.github.io/lan153/lesson02.html#quiz"},
-    {"label": "Activity 2: Cipher Workbench (graded)", "url": "https://sands-mvcc.github.io/lan153/activity02.html"},
-    {"label": "Activity 3: Hash Lab (graded)", "url": "https://sands-mvcc.github.io/lan153/activity03.html"},
-    {"label": "Lab 3: Basic Cryptography (Cipher Ledger, graded)", "url": "https://sands-mvcc.github.io/lan153/lab03.html"},
-    {"label": "Deep dive: encryption & hashing", "url": "https://sands-mvcc.github.io/lan153/lesson02-part01.html"},
-    {"label": "Deep dive: digital signatures & certificates", "url": "https://sands-mvcc.github.io/lan153/lesson02-part02.html"},
-    {"label": "Deep dive: PKI lifecycle & TLS analysis", "url": "https://sands-mvcc.github.io/lan153/lesson02-part03.html"},
-    {"label": "Understanding Cryptography (module)", "url": "https://d2hie3dpn9wvbb.cloudfront.net/cryptography/cryptography.html"},
-    {"label": "Encryption (module)", "url": "https://d2hie3dpn9wvbb.cloudfront.net/encryption/encryption_jedit_6_1.html"},
-    {"label": "Understanding Hashing (module)", "url": "https://d2hie3dpn9wvbb.cloudfront.net/hashing/Hashing.html"},
-    {"label": "Symmetrical Encryption (module)", "url": "https://d2hie3dpn9wvbb.cloudfront.net/EncryptData/EncryptData.html"},
-    {"label": "Asymmetrical Encryption and RSA (module)", "url": "https://sands-mvcc.github.io/MVCC/rsa.html", "note": "math-heavy; optional"},
-    {"label": "RSA Encryption (module)", "url": "https://d2hie3dpn9wvbb.cloudfront.net/RSA/RSA.html", "note": "math-heavy; optional"},
-    {"label": "Digital Signature (module)", "url": "https://d2hie3dpn9wvbb.cloudfront.net/DigSig/DigitalSignature.html"},
-    {"label": "PKI and Digital Certificates (module)", "url": "https://d2hie3dpn9wvbb.cloudfront.net/pki/pki.html"},
-    {"label": "Diffie-Hellman (module)", "url": "https://sands-mvcc.github.io/MVCC/diffie.html", "note": "math-heavy; optional"},
-    {"label": "Kerberos (preview of Lesson 7)", "url": "https://d2hie3dpn9wvbb.cloudfront.net/kerberos/kerberos.html"}
-  ]
+  "deeper": {
+    "start": [
+      {
+        "label": "Hash & Salt Lab (Topic 1)",
+        "url": "https://sands-mvcc.github.io/lan153/lesson02.html#t1",
+        "note": "crack, then protect, a password database"
+      },
+      {
+        "label": "TLS 1.3 Handshake Simulator (Topic 2)",
+        "url": "https://sands-mvcc.github.io/lan153/lesson02.html#t2",
+        "note": "optional: it shows small-number math; the cards cover the idea without it"
+      },
+      {
+        "label": "Certificate Chain Validator (Topic 3)",
+        "url": "https://sands-mvcc.github.io/lan153/lesson02.html#t3",
+        "note": "diagnose broken certificates"
+      },
+      {
+        "label": "Cryptography Concept Sort and TLS Certificate Field Analyzer",
+        "url": "https://sands-mvcc.github.io/lan153/lesson02.html#practice",
+        "note": "practice activities"
+      }
+    ],
+    "graded": [
+      {
+        "label": "Activity 2: Cipher Workbench",
+        "url": "https://sands-mvcc.github.io/lan153/activity02.html"
+      },
+      {
+        "label": "Activity 3: Hash Lab",
+        "url": "https://sands-mvcc.github.io/lan153/activity03.html"
+      },
+      {
+        "label": "Lab 3: Basic Cryptography (Cipher Ledger)",
+        "url": "https://sands-mvcc.github.io/lan153/lab03.html"
+      }
+    ],
+    "more": [
+      {
+        "label": "Source: Lesson 2 Cryptography & PKI (full lesson)",
+        "url": "https://sands-mvcc.github.io/lan153/lesson02.html"
+      },
+      {
+        "label": "Lesson 2 knowledge check (source)",
+        "url": "https://sands-mvcc.github.io/lan153/lesson02.html#quiz"
+      },
+      {
+        "label": "Deep dive: encryption & hashing",
+        "url": "https://sands-mvcc.github.io/lan153/lesson02-part01.html"
+      },
+      {
+        "label": "Deep dive: digital signatures & certificates",
+        "url": "https://sands-mvcc.github.io/lan153/lesson02-part02.html"
+      },
+      {
+        "label": "Deep dive: PKI lifecycle & TLS analysis",
+        "url": "https://sands-mvcc.github.io/lan153/lesson02-part03.html"
+      },
+      {
+        "label": "Understanding Cryptography (module)",
+        "url": "https://d2hie3dpn9wvbb.cloudfront.net/cryptography/cryptography.html"
+      },
+      {
+        "label": "Encryption (module)",
+        "url": "https://d2hie3dpn9wvbb.cloudfront.net/encryption/encryption_jedit_6_1.html"
+      },
+      {
+        "label": "Understanding Hashing (module)",
+        "url": "https://d2hie3dpn9wvbb.cloudfront.net/hashing/Hashing.html"
+      },
+      {
+        "label": "Symmetrical Encryption (module)",
+        "url": "https://d2hie3dpn9wvbb.cloudfront.net/EncryptData/EncryptData.html"
+      },
+      {
+        "label": "Asymmetrical Encryption and RSA (module)",
+        "url": "https://sands-mvcc.github.io/MVCC/rsa.html",
+        "note": "math-heavy; optional"
+      },
+      {
+        "label": "RSA Encryption (module)",
+        "url": "https://d2hie3dpn9wvbb.cloudfront.net/RSA/RSA.html",
+        "note": "math-heavy; optional"
+      },
+      {
+        "label": "Digital Signature (module)",
+        "url": "https://d2hie3dpn9wvbb.cloudfront.net/DigSig/DigitalSignature.html"
+      },
+      {
+        "label": "PKI and Digital Certificates (module)",
+        "url": "https://d2hie3dpn9wvbb.cloudfront.net/pki/pki.html"
+      },
+      {
+        "label": "Diffie-Hellman (module)",
+        "url": "https://sands-mvcc.github.io/MVCC/diffie.html",
+        "note": "math-heavy; optional"
+      },
+      {
+        "label": "Kerberos (preview of Lesson 7)",
+        "url": "https://d2hie3dpn9wvbb.cloudfront.net/kerberos/kerberos.html"
+      }
+    ]
+  }
 }

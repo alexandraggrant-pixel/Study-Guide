@@ -122,7 +122,7 @@
 .concept .field.analogy { background: color-mix(in srgb, var(--c) 7%, var(--surface)); }
 .concept .field.warn { background: color-mix(in srgb, var(--g3) 12%, var(--surface)); }
 .concept .field-label { display: flex; align-items: center; gap: 6px; }
-.card-count { font-family: 'Lexend', sans-serif; font-size: 14px; color: var(--ink-soft); }
+.card-count { scroll-margin-top: 16px; font-family: 'Lexend', sans-serif; font-size: 14px; color: var(--ink-soft); }
 
 /* visual block */
 .visual { padding: 16px 24px; border-top: 1px solid var(--border); }
@@ -167,6 +167,20 @@
 .mn-rows .letter { width: 48px; height: 48px; border-radius: 10px; display: grid; place-items: center; font-family: 'Lexend', sans-serif; font-weight: 700; font-size: 24px; background: var(--c); color: var(--on-accent); }
 .mn-rows .word { font-weight: 700; }
 .mn-rows .hint { color: var(--ink-soft); font-size: 15px; display: block; }
+
+.mn-rows li.mn-divider { display: block; font-family: 'Lexend', sans-serif; font-weight: 700; font-size: 14px; color: var(--c); border-top: 2px dashed var(--c); padding-top: 8px; margin-top: 6px; }
+.mn-rows li.mn-divider:first-child { border-top: none; padding-top: 0; margin-top: 0; }
+.card-focus:focus { outline: none; }
+.card-focus:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.stem:focus { outline: none; }
+.stem:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+/* go deeper */
+.deeper-h { font-size: 17px; margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+.deeper .link-list + .deeper-h { margin-top: 18px; }
+.deeper details.more { margin-top: 18px; border-top: 1px solid var(--border); padding-top: 10px; }
+.deeper details.more summary { cursor: pointer; font-family: 'Lexend', sans-serif; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.deeper details.more .link-list { margin-top: 8px; }
 
 /* flip deck */
 .deck { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
@@ -221,3 +235,9 @@ details.coverage summary { cursor: pointer; font-family: 'Lexend', sans-serif; f
   .concept .c-head, .concept .field, .visual { padding-left: 16px; padding-right: 16px; }
   .bar-pair { grid-template-columns: 72px 1fr; }
 }
+
+/* visible open/closed arrow on collapsible sections (display:flex hides the default marker) */
+details.coverage > summary, .deeper details.more > summary { list-style: none; gap: 8px; }
+details.coverage > summary::-webkit-details-marker, .deeper details.more > summary::-webkit-details-marker { display: none; }
+details.coverage > summary::before, .deeper details.more > summary::before { content: '▸'; display: inline-block; transition: transform 0.15s ease; }
+details.coverage[open] > summary::before, .deeper details.more[open] > summary::before { transform: rotate(90deg); }

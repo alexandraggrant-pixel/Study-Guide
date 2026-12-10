@@ -144,6 +144,14 @@ Never archive, delete, or rename it during turnover.
   same card), and `q`.
 - **Quiz rule:** in `q.c`, the FIRST choice is always the correct one. The
   engine shuffles choices on screen.
+- Mnemonic `rows` are `[letter, word, hint, optional color]`. A row
+  `{"divider": "label", "color": "g3"}` splits a mnemonic into groups of
+  different KINDS (e.g. at rest vs. in transit) so nothing implies a false
+  order.
+- `deeper` is `{start, graded, more}`: `start` = the lesson's simulators
+  and practice activities (visible), `graded` = graded activities/labs
+  (visible, tagged), `more` = full source lesson, deep dives, outside
+  modules, source knowledge check (collapsed). Keep the visible part short.
 - No math, no key-length arithmetic. Numbers only as names (SHA-256).
 - Progress is stored in localStorage key `secplus.v1` (try/catch wrapped):
   per-concept results roll up to the five exam domains on the hub. A
