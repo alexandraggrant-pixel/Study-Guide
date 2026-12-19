@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certiport IT Specialist: Networking — Study Hub</title>
+<style>
+:root {
+  --bg:#f7f7f5; --bg2:#efefec; --bg3:#e8e8e4;
+  --text:#1a1a18; --text2:#4a4a44; --text3:#8a8a80;
+  --border:#d8d8d0; --border2:#c8c8be;
+  --ok-bg:#e6f4ea; --ok-text:#1a6b30; --ok-border:#a8d8b4;
+  --no-bg:#fde8e8; --no-text:#8b1a1a; --no-border:#f0b0b0;
+  --warn-bg:#fff8e6; --warn-text:#7a5500; --warn-border:#e8d090;
+  --info-bg:#e8f0fe; --info-text:#1a4a8a; --info-border:#a8c0f0;
+  --blue-bg:#e8f0fe; --blue-text:#1a4a8a;
+  --green-bg:#e6f4ea; --green-text:#1a6b30;
+  --radius:10px; --mono:'Courier New',monospace;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#1a1a18; --bg2:#252522; --bg3:#2f2f2c;
+    --text:#f0f0e8; --text2:#b0b0a0; --text3:#707068;
+    --border:#383830; --border2:#484840;
+    --ok-bg:#0d2a14; --ok-text:#6ad68a; --ok-border:#1a5030;
+    --no-bg:#2a0d0d; --no-text:#f08080; --no-border:#501a1a;
+    --warn-bg:#2a2000; --warn-text:#e0b840; --warn-border:#504010;
+    --info-bg:#0d1a2a; --info-text:#80b0f0; --info-border:#1a3050;
+    --blue-bg:#0d1a2a; --blue-text:#80b0f0;
+    --green-bg:#0d2a14; --green-text:#6ad68a;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.nav{display:flex;flex-wrap:wrap;gap:4px;padding:10px 12px;background:var(--bg2);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.nav-btn{padding:6px 12px;border-radius:20px;border:1px solid var(--border2);background:transparent;color:var(--text2);font-size:12px;cursor:pointer;white-space:nowrap;font-family:inherit}
+.nav-btn.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.main{max-width:800px;margin:0 auto;padding:16px 12px 60px}
+.page{display:none}.page.on{display:block}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:10px}
+.section-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:500px){.grid2{grid-template-columns:1fr}}
+.btn{padding:8px 16px;border-radius:20px;border:1px solid var(--border2);background:var(--bg2);color:var(--text);font-size:13px;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--bg3)}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px}
+.badge-blue{background:var(--blue-bg);color:var(--blue-text)}
+.badge-green{background:var(--green-bg);color:var(--green-text)}
+.badge-warn{background:var(--warn-bg);color:var(--warn-text)}
+.badge-gray{background:var(--bg3);color:var(--text2)}
+.badge-red{background:var(--no-bg);color:var(--no-text)}
+
+/* TABS */
+.tab-bar{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}
+.tab{padding:6px 14px;border-radius:20px;border:1px solid var(--border2);background:transparent;color:var(--text2);font-size:12px;cursor:pointer;font-family:inherit}
+.tab.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.subsec{display:none}.subsec.on{display:block}
+
+/* FLASHCARDS */
+.fc-filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.fc-tag{padding:4px 10px;border-radius:20px;border:1px solid var(--border2);background:var(--bg2);color:var(--text2);font-size:11px;cursor:pointer}
+.fc-tag.on{background:var(--text);color:var(--bg)}
+.flashcard{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:28px 20px;text-align:center;cursor:pointer;min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;margin-bottom:10px}
+.fc-flip{position:absolute;top:10px;right:14px;font-size:11px;color:var(--text3)}
+.fc-port{font-size:52px;font-weight:700;color:var(--text);font-family:var(--mono)}
+.fc-hint{font-size:13px;color:var(--text3);margin-top:6px}
+.fc-proto{font-size:22px;font-weight:600;color:var(--text)}
+.fc-explain{font-size:13px;color:var(--text2);margin-top:8px;line-height:1.5}
+.fc-nav{display:flex;align-items:center;gap:12px;justify-content:center}
+.fc-count{font-size:13px;color:var(--text3)}
+
+/* QUIZ */
+.score-row{display:flex;gap:12px;margin-bottom:8px}
+.sc{font-size:13px;font-weight:600;padding:4px 12px;border-radius:20px}
+.sc.c{background:var(--ok-bg);color:var(--ok-text)}
+.sc.w{background:var(--no-bg);color:var(--no-text)}
+.progress-wrap{height:6px;background:var(--bg3);border-radius:3px;margin-bottom:16px}
+.progress-fill{height:6px;background:var(--ok-text);border-radius:3px;transition:width .3s}
+.quiz-q{font-size:15px;font-weight:500;color:var(--text);margin-bottom:14px;line-height:1.5}
+.q-opts{display:flex;flex-direction:column;gap:8px}
+.q-opt{padding:11px 14px;border-radius:var(--radius);border:1px solid var(--border2);background:var(--bg2);color:var(--text);font-size:13px;cursor:pointer;text-align:left;font-family:inherit;line-height:1.4}
+.q-opt:hover{background:var(--bg3)}
+.q-opt.correct{background:var(--ok-bg);border-color:var(--ok-border);color:var(--ok-text)}
+.q-opt.wrong{background:var(--no-bg);border-color:var(--no-border);color:var(--no-text)}
+.q-explain{font-size:13px;color:var(--text2);background:var(--bg3);border-radius:var(--radius);padding:10px 13px;margin-top:10px;line-height:1.6;display:none}
+.q-next{margin-top:10px;padding:8px 20px;border-radius:var(--radius);border:1px solid var(--border2);cursor:pointer;font-size:13px;background:transparent;color:var(--text);font-family:inherit;display:none}
+.q-next:hover{background:var(--bg2)}
+
+/* CHEAT SHEET */
+.cs-row{display:flex;justify-content:space-between;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px}
+.cs-row:last-child{border-bottom:none}
+.cs-port{font-weight:600;color:var(--text);min-width:60px;font-family:var(--mono)}
+.cs-proto{color:var(--text2);text-align:right}
+
+/* MEMORY */
+.mem-lbl{display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;margin-bottom:6px;background:var(--info-bg);color:var(--info-text)}
+.mem-head{font-size:13px;font-weight:600;color:var(--text);margin-bottom:5px}
+.mem-tip{font-size:13px;color:var(--text2);line-height:1.6}
+
+/* DNS */
+.dns-type{font-family:var(--mono);font-weight:600;font-size:14px;color:var(--text);min-width:55px}
+.dns-row{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--border)}
+.dns-row:last-child{border-bottom:none}
+.dns-ex{font-family:var(--mono);font-size:11px;color:var(--text3);margin-top:2px}
+
+/* TIMELINE */
+.tl{padding-left:16px}
+.tl-item{position:relative;padding:0 0 14px 18px;border-left:2px solid var(--border2)}
+.tl-item:last-child{border-left:2px solid transparent}
+.tl-dot{position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--info-bg);border:2px solid var(--info-text)}
+.tl-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:2px}
+.tl-desc{font-size:12px;color:var(--text2);line-height:1.5}
+
+/* NAT */
+.nat-flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0}
+.nat-box{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius);padding:7px 11px;font-size:12px;font-family:var(--mono);text-align:center}
+.nat-arrow{color:var(--text3);font-size:16px}
+
+/* HARDWARE */
+.hw-row{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px;align-items:flex-start}
+.hw-row:last-child{border-bottom:none}
+.hw-key{font-weight:600;color:var(--text);min-width:90px;flex-shrink:0}
+.hw-val{color:var(--text2);line-height:1.5}
+.color-bar{height:22px;border-radius:6px;margin-bottom:4px;display:flex;align-items:center;padding-left:10px;font-size:11px;font-weight:600}
+
+/* OSI */
+.osi-row{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;margin-bottom:4px;font-size:13px}
+.osi-num{font-weight:700;min-width:22px;font-family:var(--mono)}
+.osi-name{font-weight:600;min-width:110px}
+.osi-desc{color:var(--text2);font-size:12px}
+
+footer{text-align:center;font-size:12px;color:var(--text3);padding:2rem 1rem}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <button class="nav-btn on" onclick="goPage('home',this)">🏠 Home</button>
+  <button class="nav-btn" onclick="goPage('flashcards',this)">🃏 Flashcards</button>
+  <button class="nav-btn" onclick="goPage('subnet',this)">🌐 Subnetting</button>
+  <button class="nav-btn" onclick="goPage('infra',this)">🏗️ Infrastructure</button>
+  <button class="nav-btn" onclick="goPage('hardware',this)">🔧 Hardware</button>
+  <button class="nav-btn" onclick="goPage('osi',this)">📚 OSI / TCP</button>
+  <button class="nav-btn" onclick="goPage('troubleshoot',this)">🔍 Troubleshooting</button>
+  <button class="nav-btn" onclick="goPage('memory',this)">🧠 Memory Tricks</button>
+  <button class="nav-btn" onclick="goPage('cheatsheet',this)">📋 Cheat Sheet</button>
+  <button class="nav-btn" onclick="goPage('quiz',this)">✅ Full Quiz</button>
+</nav>
+
+<div class="main">
+<a href="../index.html" style="display:inline-block;font-size:13px;color:var(--text2);text-decoration:none;margin-bottom:12px">← All guides</a>
+
+<!-- HOME -->
+<div id="home" class="page on">
+  <div class="card" style="border-color:var(--ok-border);margin-bottom:10px">
+    <div class="section-label" style="color:var(--ok-text)">Certiport IT Specialist: Networking — Study Hub</div>
+    <div style="font-size:14px;color:var(--text2);line-height:1.7">All five exam domains. Visual, color-coded, story-based — built for how I learn. No binary math. No walls of numbers.</div>
+  </div>
+  <div class="grid2" style="margin-bottom:10px">
+    <div class="card" style="cursor:pointer" onclick="goPage('flashcards',document.querySelectorAll('.nav-btn')[1])">
+      <div class="section-label">Flashcards</div>
+      <div style="font-size:13px;color:var(--text2)">36 ports + tunneling protocols · flip both directions</div>
+    </div>
+    <div class="card" style="cursor:pointer" onclick="goPage('subnet',document.querySelectorAll('.nav-btn')[2])">
+      <div class="section-label">Subnetting</div>
+      <div style="font-size:13px;color:var(--text2)">Color map · stories · no binary math</div>
+    </div>
+    <div class="card" style="cursor:pointer" onclick="goPage('infra',document.querySelectorAll('.nav-btn')[3])">
+      <div class="section-label">Infrastructure</div>
+      <div style="font-size:13px;color:var(--text2)">IPv6 · NAT/PAT · DNS · DHCP · Cloud</div>
+    </div>
+    <div class="card" style="cursor:pointer" onclick="goPage('hardware',document.querySelectorAll('.nav-btn')[4])">
+      <div class="section-label">Network Hardware ⭐ NEW</div>
+      <div style="font-size:13px;color:var(--text2)">Cables · 802.11 · Switches · Routers · QoS</div>
+    </div>
+    <div class="card" style="cursor:pointer" onclick="goPage('osi',document.querySelectorAll('.nav-btn')[5])">
+      <div class="section-label">OSI / TCP Model ⭐ NEW</div>
+      <div style="font-size:13px;color:var(--text2)">All 7 layers · what lives where · data states</div>
+    </div>
+    <div class="card" style="cursor:pointer" onclick="goPage('troubleshoot',document.querySelectorAll('.nav-btn')[6])">
+      <div class="section-label">Troubleshooting</div>
+      <div style="font-size:13px;color:var(--text2)">7 steps · CLI commands · hardware tools</div>
+    </div>
+  </div>
+</div>
+
+<!-- FLASHCARDS -->
+<div id="flashcards" class="page">
+  <h2 style="font-size:18px;font-weight:500;margin-bottom:1rem">Port & Protocol Flashcards</h2>
+  <div class="fc-filter" id="fc-filter"></div>
+  <div class="flashcard" onclick="flipCard()" id="fc-card">
+    <span class="fc-flip" id="fc-flip">tap to flip</span>
+    <div id="fc-front"><div class="fc-port" id="fc-port">20</div><div class="fc-hint">what protocol?</div></div>
+    <div id="fc-back" style="display:none"><div class="fc-proto" id="fc-proto"></div><div class="fc-explain" id="fc-explain"></div></div>
+  </div>
+  <div class="fc-nav" style="margin-bottom:10px">
+    <button class="btn" onclick="prevCard()">← prev</button>
+    <span class="fc-count" id="fc-count">1 of 36</span>
+    <button class="btn" onclick="nextCard()">next →</button>
+  </div>
+  <div class="btn-row" style="justify-content:center">
+    <button class="btn" onclick="shuffleCards()">🔀 shuffle</button>
+    <button class="btn" onclick="toggleFcMode()" id="fc-mode-btn">switch: guess port from name</button>
+  </div>
+</div>
+
+<!-- SUBNETTING -->
+<div id="subnet" class="page">
+  <h2 style="font-size:18px;font-weight:500;margin-bottom:.5rem">Subnetting — Color Map</h2>
+  <p style="font-size:13px;color:var(--text2);margin-bottom:1.25rem">No binary math. Each size has a color and a story. Tap any row to learn it.</p>
+  <div class="tab-bar">
+    <button class="tab on" onclick="showSub('map',this)">Color Map</button>
+    <button class="tab" onclick="showSub('learn',this)">Tap to Learn</button>
+    <button class="tab" onclick="showSub('squiz',this)">Quiz</button>
+  </div>
+  <div id="sub-map" class="subsec on">
+    <div id="strip-container"></div>
+    <p style="font-size:12px;color:var(--text3);margin-top:4px">Wider bar = more hosts. Tap any row for the story.</p>
+  </div>
+  <div id="sub-learn" class="subsec">
+    <div id="learn-cards"></div>
+  </div>
+  <div id="sub-squiz" class="subsec">
+    <div class="score-row"><span class="sc c" id="sq-c">correct: 0</span><span class="sc w" id="sq-w">wrong: 0</span></div>
+    <div id="sq-hint" style="display:none"></div>
+    <div class="quiz-q" id="sq-q">Loading...</div>
+    <div class="q-opts" id="sq-opts"></div>
+    <div class="q-explain" id="sq-ex"></div>
+    <button class="q-next" id="sq-next" onclick="nextSQ()">next →</button>
+  </div>
+</div>
+
+<!-- INFRASTRUCTURE -->
+<div id="infra" class="page">
+  <h2 style="font-size:18px;font-weight:500;margin-bottom:1rem">Network Infrastructure</h2>
+  <div class="tab-bar">
+    <button class="tab on" onclick="showInfra('ipv6',this)">IPv6</button>
+    <button class="tab" onclick="showInfra('nat',this)">NAT/PAT</button>
+    <button class="tab" onclick="showInfra('dns',this)">DNS</button>
+    <button class="tab" onclick="showInfra('dhcp',this)">DHCP</button>
+    <button class="tab" onclick="showInfra('cloud',this)">Cloud ⭐</button>
+    <button class="tab" onclick="showInfra('vlan',this)">VLANs ⭐</button>
+  </div>
+
+  <div id="inf-ipv6" class="subsec on">
+    <div class="card" style="margin-bottom:10px">
+      <div class="section-label">IPv6 Address Types — exam favorites</div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:6px">
+        <div style="display:flex;gap:10px;align-items:flex-start"><span class="badge badge-blue" style="flex-shrink:0">Global Unicast</span><div><div style="font-size:13px;color:var(--text2)">Starts with 2 or 3. This is a real internet-routable address. Like a public IPv4 address.</div></div></div>
+        <div style="display:flex;gap:10px;align-items:flex-start"><span class="badge badge-warn" style="flex-shrink:0">Link-Local</span><div><div style="font-size:13px;color:var(--text2)"><strong style="color:var(--text)">fe80:: — STUCK ON LAN. Cannot reach internet.</strong> Auto-assigned. Like APIPA for IPv6. This is an almost guaranteed exam question.</div></div></div>
+        <div style="display:flex;gap:10px;align-items:flex-start"><span class="badge badge-green" style="flex-shrink:0">Loopback</span><div><div style="font-size:13px;color:var(--text2)">::1 — tests the local IP stack. Like 127.0.0.1 for IPv4.</div></div></div>
+        <div style="display:flex;gap:10px;align-items:flex-start"><span class="badge badge-gray" style="flex-shrink:0">Multicast</span><div><div style="font-size:13px;color:var(--text2)">Starts with ff — one-to-many. Replaces broadcast in IPv6. ff02::1 = all nodes · ff02::2 = all routers. IPv6 has NO broadcast address.</div></div></div>
+        <div style="display:flex;gap:10px;align-items:flex-start"><span class="badge badge-gray" style="flex-shrink:0">Unique Local</span><div><div style="font-size:13px;color:var(--text2)">Starts with FC or FD — private IPv6 addresses (like 192.168.x.x for IPv4). Not routable on internet.</div></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-label">IPv4 → IPv6 Transition Methods</div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">
+        <div style="display:flex;gap:10px"><span class="badge badge-blue" style="flex-shrink:0">Dual Stack</span><div style="font-size:13px;color:var(--text2)">Device runs BOTH IPv4 AND IPv6 simultaneously. Most common method.</div></div>
+        <div style="display:flex;gap:10px"><span class="badge badge-warn" style="flex-shrink:0">Tunneling</span><div style="font-size:13px;color:var(--text2)">Wraps IPv6 packets inside IPv4. Like putting a letter inside another envelope.</div></div>
+        <div style="display:flex;gap:10px"><span class="badge badge-gray" style="flex-shrink:0">Translation</span><div style="font-size:13px;color:var(--text2)">NAT64 converts between IPv4 and IPv6 so they can talk to each other.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="inf-nat" class="subsec">
+    <div class="card" style="margin-bottom:10px">
+      <div class="section-label">What NAT Does</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.65;margin-top:6px">Private IPs <strong style="color:var(--text)">(192.168.x.x, 10.x.x.x, 172.16–31.x.x)</strong> cannot route on the internet. NAT translates them to a public IP at the router.</div>
+      <div class="nat-flow">
+        <div class="nat-box">192.168.1.5<br><span style="font-size:10px;color:var(--text3)">your laptop</span></div>
+        <div class="nat-arrow">→</div>
+        <div class="nat-box">Router<br><span style="font-size:10px;color:var(--text3)">NAT happens here</span></div>
+        <div class="nat-arrow">→</div>
+        <div class="nat-box">73.45.12.8<br><span style="font-size:10px;color:var(--text3)">public IP</span></div>
+        <div class="nat-arrow">→</div>
+        <div class="nat-box">Internet</div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card"><div class="section-label">PAT (Port Address Translation)</div><div style="font-size:13px;color:var(--text2);line-height:1.6;margin-top:4px"><strong style="color:var(--text)">Your home router right now.</strong> MANY devices share ONE public IP. Router tracks each device by port number. Also called NAT Overload. Most common type.</div></div>
+      <div class="card"><div class="section-label">Static NAT</div><div style="font-size:13px;color:var(--text2);line-height:1.6;margin-top:4px">One private IP maps to one public IP. 1-to-1. Rare and expensive — most places only have one public IP.</div></div>
+      <div class="card"><div class="section-label">Dynamic NAT</div><div style="font-size:13px;color:var(--text2);line-height:1.6;margin-top:4px">Many-to-many. Pool of public IPs available. Device borrows one, uses it, returns it to the pool.</div></div>
+      <div class="card"><div class="section-label">Firewalls + NAT</div><div style="font-size:13px;color:var(--text2);line-height:1.6;margin-top:4px"><strong style="color:var(--text)">Inbound = BLOCKED by default.</strong> Outbound = allowed by default. Open individual ports as needed.</div></div>
+    </div>
+  </div>
+
+  <div id="inf-dns" class="subsec">
+    <div class="card" style="margin-bottom:10px">
+      <div class="section-label">DNS Record Types — Know Every One</div>
+      <div style="margin-top:8px">
+        <div class="dns-row"><span class="dns-type">A</span><div><div style="font-size:13px;color:var(--text2)">Hostname → IPv4 address (most common record)</div><div class="dns-ex">www.google.com → 142.250.80.46</div></div></div>
+        <div class="dns-row"><span class="dns-type">AAAA</span><div><div style="font-size:13px;color:var(--text2)">Hostname → IPv6 address (4×A = 4× bigger address)</div><div class="dns-ex">www.google.com → 2607:f8b0::200e</div></div></div>
+        <div class="dns-row"><span class="dns-type">CNAME</span><div><div style="font-size:13px;color:var(--text2)">Alias — a friendly nickname pointing to another hostname</div><div class="dns-ex">mail.company.com → company-mail.server.com</div></div></div>
+        <div class="dns-row"><span class="dns-type">MX</span><div><div style="font-size:13px;color:var(--text2)">Mail exchanger — which server handles email for a domain</div><div class="dns-ex">company.com → mail.company.com</div></div></div>
+        <div class="dns-row"><span class="dns-type">PTR</span><div><div style="font-size:13px;color:var(--text2)">Reverse lookup — IP address → hostname (backwards A record)</div><div class="dns-ex">142.250.80.46 → www.google.com</div></div></div>
+        <div class="dns-row"><span class="dns-type">SOA</span><div><div style="font-size:13px;color:var(--text2)">Start of Authority — zone boss. Info about the DNS zone itself.</div></div></div>
+        <div class="dns-row"><span class="dns-type">SRV</span><div><div style="font-size:13px;color:var(--text2)">Service record — where to find a specific service (port + host)</div><div class="dns-ex">_sip._tcp.company.com → sip.company.com:5060</div></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-label">Name Resolution Order</div>
+      <div class="tl" style="margin-top:8px">
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-title">1. Local cache</div><div class="tl-desc">Already looked it up recently? Reuse it.</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-title">2. HOSTS file</div><div class="tl-desc">Static file on the computer. Checked BEFORE DNS. Overrides DNS.</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-title">3. DNS server</div><div class="tl-desc">Ask your configured DNS server. 13 root DNS servers worldwide.</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-title">4. LMHOSTS / WINS</div><div class="tl-desc">NetBIOS name resolution — older Windows networks.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="inf-dhcp" class="subsec">
+    <div class="card" style="margin-bottom:10px">
+      <div class="section-label">DHCP — Dynamic Host Configuration Protocol</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.65;margin-top:6px">DHCP automatically assigns 4 things to every device: <strong style="color:var(--text)">IP address, Subnet mask, Default gateway, DNS server address.</strong></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><div class="section-label">APIPA — 169.254.x.x</div><div style="font-size:13px;color:var(--text2);margin-top:4px;line-height:1.6">Device assigns itself this address when it <strong style="color:var(--text)">cannot find a DHCP server.</strong> Seeing 169.254.x.x = DHCP is down or unreachable.</div></div>
+      <div class="card"><div class="section-label">DHCP Ports</div><div style="font-size:13px;color:var(--text2);margin-top:4px;line-height:1.6">Port 67 — server receives requests.<br>Port 68 — client receives responses.<br>Remember: server is higher number.</div></div>
+    </div>
+  </div>
+
+  <div id="inf-cloud" class="subsec">
+    <div class="card" style="margin-bottom:10px">
+      <div class="section-label">Cloud Service Models — ⭐ NEW — Know All Three</div>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px">
+        <div style="padding:12px;background:var(--blue-bg);border-radius:var(--radius)">
+          <div style="font-weight:700;color:var(--blue-text);margin-bottom:4px">IaaS — Infrastructure as a Service</div>
+          <div style="font-size:13px;color:var(--text2)">You rent the raw hardware — servers, storage, networking. You manage the OS and everything above it. <strong>Story: you rent the building, furnish it yourself.</strong></div>
+          <div style="font-size:12px;color:var(--text3);margin-top:4px">Examples: AWS EC2, Microsoft Azure VMs, Google Compute Engine</div>
+        </div>
+        <div style="padding:12px;background:var(--green-bg);border-radius:var(--radius)">
+          <div style="font-weight:700;color:var(--green-text);margin-bottom:4px">PaaS — Platform as a Service</div>
+          <div style="font-size:13px;color:var(--text2)">You rent the platform to build apps on. Provider manages the OS and infrastructure. You just write code. <strong>Story: you rent the kitchen, bring your own recipes.</strong></div>
+          <div style="font-size:12px;color:var(--text3);margin-top:4px">Examples: Google App Engine, Heroku, Azure App Service</div>
+        </div>
+        <div style="padding:12px;background:var(--warn-bg);border-radius:var(--radius)">
+          <div style="font-weight:700;color:var(--warn-text);margin-bottom:4px">SaaS — Software as a Service</div>
+          <div style="font-size:13px;color:var(--text2)">You just use the app. Provider manages everything. <strong>Story: you eat at the restaurant — someone else cooks AND cleans.</strong></div>
+          <div style="font-size:12px;color:var(--text3);margin-top:4px">Examples: Gmail, Microsoft 365, Salesforce, Zoom</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-label">Cloud Deployment Models</div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">
+        <div class="hw-row"><div class="hw-key">Public Cloud</div><div class="hw-val">Shared infrastructure owned by provider (AWS, Azure, Google). Available to anyone.</div></div>
+        <div class="hw-row"><div class="hw-key">Private Cloud</div><div class="hw-val">Cloud infrastructure dedicated to one organization. More control and security.</div></div>
+        <div class="hw-row"><div class="hw-key">Hybrid Cloud</div><div class="hw-val">Mix of public and private. Sensitive data stays private, other workloads go public.</div></div>
+        <div class="hw-row"><div class="hw-key">Hypervisor</div><div class="hw-val">Software that manages virtual machines. Type 1 = bare metal (no OS underneath). Type 2 = runs inside an OS.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="inf-vlan" class="subsec">
+    <div class="card" style="margin-bottom:10px">
+      <div class="section-label">VLANs — ⭐ 3 Exam Properties to Know</div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
+        <div style="display:flex;gap:10px"><span class="badge badge-blue" style="flex-shrink:0">1</span><div style="font-size:13px;color:var(--text2)"><strong style="color:var(--text)">Requires a router</strong> to communicate between VLANs. Traffic cannot cross VLANs without one.</div></div>
+        <div style="display:flex;gap:10px"><span class="badge badge-blue" style="flex-shrink:0">2</span><div style="font-size:13px;color:var(--text2)"><strong style="color:var(--text)">Isolates traffic</strong> — Marketing can't see Engineering's traffic even on the same physical switch.</div></div>
+        <div style="display:flex;gap:10px"><span class="badge badge-blue" style="flex-shrink:0">3</span><div style="font-size:13px;color:var(--text2)"><strong style="color:var(--text)">Same LAN regardless of physical location</strong> — devices on different floors/buildings can be on the same VLAN.</div></div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card"><div class="section-label">Switch Port Types ⭐</div><div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">
+        <div class="hw-row"><div class="hw-key">Access</div><div class="hw-val">Normal port for end devices. Carries traffic for one VLAN.</div></div>
+        <div class="hw-row"><div class="hw-key">Trunk</div><div class="hw-val">Connects two switches. Carries traffic for MULTIPLE VLANs. Extends VLAN across switches.</div></div>
+        <div class="hw-row"><div class="hw-key">Voice Access</div><div class="hw-val">Dedicated port for VoIP phones. Prioritizes voice traffic.</div></div>
+      </div></div>
+      <div class="card"><div class="section-label">DMZ / Perimeter Network</div><div style="font-size:13px;color:var(--text2);line-height:1.6;margin-top:4px">Zone between public internet and private network. Houses web servers, email servers, proxy servers.<br><br><strong style="color:var(--text)">Back-to-back</strong> = firewall on BOTH sides.<br><strong style="color:var(--text)">Three-leg</strong> = ONE firewall with 3 interfaces (public, private, DMZ).</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- HARDWARE -->
+<div id="hardware" class="page">
+  <h2 style="font-size:18px;font-weight:500;margin-bottom:1rem">Network Hardware ⭐</h2>
+  <div class="tab-bar">
+    <button class="tab on" onclick="showHW('cables',this)">Cables</button>
+    <button class="tab" onclick="showHW('wireless',this)">802.11 Wireless</button>
+    <button class="tab" onclick="showHW('switches',this)">Switches</button>
+    <button class="tab" onclick="showHW('routers',this)">Routers</button>
+    <button class="tab" onclick="showHW('security',this)">Security</button>
+    <button class="tab" onclick="showHW('qos',this)">QoS</button>
+  </div>
+
+  <div id="hw-cables" class="subsec on">
+    <div class="card" style="margin-bottom:10px">
+      <div class="section-label">CAT Cable Quick Reference ⭐ — the CAT6 trap is a classic exam trick</div>
+      <div style="display:flex;flex-direction:column;gap:4px;margin-top:8px">
+        <div style="display:flex;gap:10px;padding:8px;background:var(--bg3);border-radius:8px;font-size:13px">
+          <div style="min-width:60px;font-weight:700;font-family:var(--mono)">CAT3</div>
+          <div style="color:var(--text3)">10 Mbps — basically obsolete. Old phone networks.</div>
+        </div>
+        <div style="display:flex;gap:10px;padding:8px;background:#e8f4e8;border-radius:8px;font-size:13px">
+          <div style="min-width:60px;font-weight:700;font-family:var(--mono);color:#1a5a1a">CAT5</div>
+          <div style="color:var(--text2)">100 Mbps (Fast Ethernet) · up to 100m</div>
+        </div>
+        <div style="display:flex;gap:10px;padding:8px;background:#e8f0fe;border-radius:8px;font-size:13px">
+          <div style="min-width:60px;font-weight:700;font-family:var(--mono);color:#1a4a8a">CAT5e</div>
+          <div style="color:var(--text2)">100 Mbps OR 1 Gbps · up to 100m</div>
+        </div>
+        <div style="display:flex;gap:10px;padding:8px;background:#fff3e0;border-radius:8px;font-size:13px;border:2px solid #e8a020">
+          <div style="min-width:60px;font-weight:700;font-family:var(--mono);color:#8a4a00">CAT6 ⚠️</div>
+          <div style="color:var(--text2)">10 Gbps BUT only <strong style="color:#8a4a00">55m</strong> (NOT 100m!) · trap question!</div>
+        </div>
+        <div style="display:flex;gap:10px;padding:8px;background:#f3e5f5;border-radius:8px;font-size:13px">
+          <div style="min-width:60px;font-weight:700;font-family:var(--mono);color:#6a1a8a">CAT6A</div>
+          <div style="color:var(--text2)">10 Gbps at full <strong>100m</strong> — the "A" means Augmented (better)</div>
+        </div>
+      </div>
+      <div style="margin-top:10px;padding:8px;background:var(--warn-bg);border-radius:8px;font-size:12px;color:var(--warn-text)">🧠 Memory trick: CAT6 is the one that can't go the distance. The "A" in CAT6A = goes All the way.</div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="section-label">Fiber Optic</div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">
+          <div class="hw-row"><div class="hw-key">Speed</div><div class="hw-val">100 Mbps – 10 Gbps</div></div>
+          <div class="hw-row"><div class="hw-key">Distance</div><div class="hw-val">Up to 70km</div></div>
+          <div class="hw-row"><div class="hw-key">Transmits</div><div class="hw-val">Light (not electricity)</div></div>
+          <div class="hw-row"><div class="hw-key">EMI?</div><div class="hw-val">NOT susceptible — big advantage</div></div>
+          <div class="hw-row"><div class="hw-key">Cons</div><div class="hw-val">Expensive and inflexible (not bendable)</div></div>
+          <div class="hw-row"><div class="hw-key">Single Mode</div><div class="hw-val">One ray of light. Longer distance.</div></div>
+          <div class="hw-row"><div class="hw-key">Multi Mode</div><div class="hw-val">Multiple rays. Shorter (~600m). Cheaper.</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="section-label">UTP vs STP</div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">
+          <div class="hw-row"><div class="hw-key">UTP</div><div class="hw-val">Unshielded Twisted Pair. Most common. Cheaper. Twisting handles EMI well enough.</div></div>
+          <div class="hw-row"><div class="hw-key">STP</div><div class="hw-val">Shielded Twisted Pair. Has a foil shield. More expensive. Less common.</div></div>
+          <div class="hw-row"><div class="hw-key">Plenum</div><div class="hw-val">Fire-retardant jacket. Used in ceilings/air spaces. Less smoke.</div></div>
+          <div class="hw-row"><div class="hw-key">Crosstalk</div><div class="hw-val">TP cables are susceptible to this when damaged.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:10px">
+      <div class="section-label">Cable Types — Straight Through vs Crossover</div>
+      <div class="hw-row"><div class="hw-key">Straight Through</div><div class="hw-val">Connects UNLIKE devices (PC to switch, switch to router). Most common.</div></div>
+      <div class="hw-row"><div class="hw-key">Crossover</div><div class="hw-val">Connects LIKE devices (switch to switch, router to router, PC to PC). Wires are crossed inside.</div></div>
+      <div style="margin-top:8px;font-size:12px;color:var(--text3)">Standards: 568A and 568B (wiring standards for how wires are arranged in the connector)</div>
+    </div>
+    <div class="card" style="margin-top:10px">
+      <div class="section-label">Interference — What Affects What ⭐</div>
+      <div class="grid2" style="margin-top:6px">
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:6px">WIRED networks affected by:</div>
+          <div style="font-size:13px;color:var(--text2);line-height:1.8">• Nearby power cables<br>• EMI (electromagnetic interference)<br>• Fluorescent lighting</div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:6px">WIRELESS networks affected by:</div>
+          <div style="font-size:13px;color:var(--text2);line-height:1.8">• Elevator shafts / heavy machinery<br>• Walls (especially 5GHz)<br>• Microwaves (2.4GHz)<br>• Cordless phones (2.4GHz)<br>• Water tanks</div>
+        </div>
+      </div>
+      <div style="margin-top:8px;font-size:12px;color:var(--text3)">Also watch for: brownouts, blackouts, power spikes, surges, lightning</div>
+    </div>
+  </div>
+
+  <div id="hw-wireless" class="subsec">
+    <div class="card" style="margin-bottom:10px">
+      <div class="section-label">802.11 Standards — Color Chart ⭐ Mnemonic: "A Bad G Network ACcelerates"</div>
+      <div style="display:flex;flex-direction:column;gap:4px;margin-top:8px">
+        <div style="display:flex;gap:10px;padding:9px 12px;background:#fff3e0;border-radius:8px;align-items:center">
+          <div style="min-width:70px;font-weight:700;font-family:var(--mono);color:#8a4a00">802.11a</div>
+          <div style="flex:1;font-size:13px;color:var(--text2)">54 Mbps · 5 GHz · older · shorter range</div>
+          <div style="font-size:11px;color:var(--text3)">🟠 A</div>
+        </div>
+        <div style="display:flex;gap:10px;padding:9px 12px;background:#fce4ec;border-radius:8px;align-items:center">
+          <div style="min-width:70px;font-weight:700;font-family:var(--mono);color:#8a001a">802.11b</div>
+          <div style="flex:1;font-size:13px;color:var(--text2)">11 Mbps · 2.4 GHz · slowest · longest range</div>
+          <div style="font-size:11px;color:var(--text3)">🔴 Bad</div>
+        </div>
+        <div style="display:flex;gap:10px;padding:9px 12px;background:#e8f5e9;border-radius:8px;align-items:center">
+          <div style="min-width:70px;font-weight:700;font-family:var(--mono);color:#1a5a1a">802.11g</div>
+          <div style="flex:1;font-size:13px;color:var(--text2)">54 Mbps · 2.4 GHz · backward compatible with b</div>
+          <div style="font-size:11px;color:var(--text3)">🟢 G</div>
+        </div>
+        <div style="display:flex;gap:10px;padding:9px 12px;background:#e8f0fe;border-radius:8px;align-items:center">
+          <div style="min-width:70px;font-weight:700;font-family:var(--mono);color:#1a4a8a">802.11n</div>
+          <div style="flex:1;font-size:13px;color:var(--text2)">600 Mbps · BOTH 2.4 GHz AND 5 GHz · dual band</div>
+          <div style="font-size:11px;color:var(--text3)">🔵 N</div>
+        </div>
+        <div style="display:flex;gap:10px;padding:9px 12px;background:#f3e5f5;border-radius:8px;align-items:center">
+          <div style="min-width:70px;font-weight:700;font-family:var(--mono);color:#6a1a8a">802.11ac</div>
+          <div style="flex:1;font-size:13px;color:var(--text2)">1.3 Gbps · 5 GHz · fastest on exam · current standard</div>
+          <div style="font-size:11px;color:var(--text3)">🟣 AC</div>
+        </div>
+      </div>
+      <div style="margin-top:10px;padding:8px;background:var(--info-bg);border-radius:8px;font-size:12px;color:var(--info-text)">🧠 2.4 GHz = slower but longer range. 5 GHz = faster but shorter range, more interference from walls.</div>
+    </div>
+    <div class="card">
+      <div class="section-label">Wireless Security — Weakest to Strongest</div>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">
+        <div style="display:flex;gap:10px;align-items:center;padding:8px;background:var(--no-bg);border-radius:8px"><span class="badge badge-red">WEP</span><div style="font-size:13px;color:var(--text2)">WEAKEST. Not encrypted. Don't use. Susceptible to hacks.</div></div>
+        <div style="display:flex;gap:10px;align-items:center;padding:8px;background:var(--warn-bg);border-radius:8px"><span class="badge badge-warn">WPA</span><div style="font-size:13px;color:var(--text2)">Better. Use for older devices that don't support WPA2.</div></div>
+        <div style="display:flex;gap:10px;align-items:center;padding:8px;background:var(--ok-bg);border-radius:8px"><span class="badge badge-green">WPA2</span><div style="font-size:13px;color:var(--text2)">BEST. Use whenever available. Current standard.</div></div>
+        <div style="display:flex;gap:10px;align-items:center;padding:8px;background:var(--info-bg);border-radius:8px"><span class="badge badge-blue">802.1x</span><div style="font-size:13px;color:var(--text2)">Port-based network access control. Uses security certificates.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="hw-switches" class="subsec">
+    <div class="card" style="margin-bottom:10px">
+      <div class="section-label">3 Switching Methods ⭐ — All Three Are on the Exam</div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
+        <div style="padding:10px;background:var(--blue-bg);border-radius:8px">
+          <div style="font-weight:700;color:var(--blue-text)">Store-and-Forward</div>
+          <div style="font-size:13px;color:var(--text2);margin-top:4px">Receives the FULL frame, checks it for errors, THEN forwards. <strong>Reliable but slow.</strong> Old method.</div>
+        </div>
+        <div style="padding:10px;background:var(--warn-bg);border-radius:8px">
+          <div style="font-weight:700;color:var(--warn-text)">Cut-Through</div>
+          <div style="font-size:13px;color:var(--text2);margin-top:4px">Reads only the destination MAC address in the header, forwards immediately. <strong>Fast but no error checking.</strong> Bad frames pass through and get discarded at destination.</div>
+        </div>
+        <div style="padding:10px;background:var(--ok-bg);border-radius:8px">
+          <div style="font-weight:700;color:var(--ok-text)">Fragment-Free ⭐ NEW</div>
+          <div style="font-size:13px;color:var(--text2);margin-top:4px">Hybrid of the two. Stores only the <strong>first 64 bits</strong> of a frame (enough to catch collision fragments), then forwards. Balance of speed and reliability.</div>
+        </div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="section-label">Layer 2 vs Layer 3 Switches</div>
+        <div class="hw-row"><div class="hw-key">L2 Switch</div><div class="hw-val">Uses MAC addresses. Routes within a network ONLY. Cannot route between networks.</div></div>
+        <div class="hw-row"><div class="hw-key">L3 Switch</div><div class="hw-val">Uses IP addresses too. Can route BETWEEN networks. Also called multi-layer switch.</div></div>
+      </div>
+      <div class="card">
+        <div class="section-label">Managed vs Unmanaged</div>
+        <div class="hw-row"><div class="hw-key">Managed</div><div class="hw-val">Configurable. Can set security, IP, VLANs, port rules. More control.</div></div>
+        <div class="hw-row"><div class="hw-key">Unmanaged</div><div class="hw-val">Plug and play. No configuration. Simpler.</div></div>
+      </div>
+      <div class="card">
+        <div class="section-label">Hubs vs Switches</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.6;margin-top:4px">Hubs sent traffic to ALL devices and let them figure out who it was for. Switches are smart — they know MAC addresses and send to the right port only. Hubs also work as repeaters (signal boosters).</div>
+      </div>
+      <div class="card">
+        <div class="section-label">STP — Spanning Tree Protocol</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.6;margin-top:4px"><strong style="color:var(--text)">Broadcast Storm</strong> = device plugged into itself (physical loop). STP prevents loops using the Spanning Tree Algorithm. Finds redundant links using BPDUs (Bridge Protocol Data Units).</div>
+      </div>
+      <div class="card">
+        <div class="section-label">Switch LEDs</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.6;margin-top:4px"><span style="color:var(--ok-text);font-weight:700">Green</span> = full speed. <span style="color:var(--warn-text);font-weight:700">Yellow</span> = less than full speed — NIC or cable can't match port speed. Speed is always limited by slowest device.</div>
+      </div>
+      <div class="card">
+        <div class="section-label">Backplane Speed</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.6;margin-top:4px">Total throughput of a switch. Example: 48 ports × 100 Mbps = 4,800 Mbps (4.8 Gbps) backplane speed.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="hw-routers" class="subsec">
+    <div class="card" style="margin-bottom:10px">
+      <div class="section-label">Admin Distance — How Routers Trust Routes ⭐</div>
+      <div style="display:flex;flex-direction:column;gap:4px;margin-top:8px">
+        <div style="display:flex;gap:10px;padding:7px 10px;background:var(--ok-bg);border-radius:8px;font-size:13px"><div style="min-width:80px;font-weight:700;color:var(--ok-text)">0</div><div style="color:var(--text2)">Directly Connected route — perfect trust</div></div>
+        <div style="display:flex;gap:10px;padding:7px 10px;background:var(--blue-bg);border-radius:8px;font-size:13px"><div style="min-width:80px;font-weight:700;color:var(--blue-text)">1</div><div style="color:var(--text2)">Static route — manually set by admin</div></div>
+        <div style="display:flex;gap:10px;padding:7px 10px;background:var(--warn-bg);border-radius:8px;font-size:13px"><div style="min-width:80px;font-weight:700;color:var(--warn-text)">120</div><div style="color:var(--text2)">RIP — distance vector, max 15 hops</div></div>
+        <div style="display:flex;gap:10px;padding:7px 10px;background:var(--no-bg);border-radius:8px;font-size:13px"><div style="min-width:80px;font-weight:700;color:var(--no-text)">255</div><div style="color:var(--text2)">Unknown route — not trusted at all</div></div>
+      </div>
+      <div style="margin-top:8px;font-size:12px;color:var(--text3)">🧠 Lower number = more trusted. 0 = "I'm directly connected, I know this for sure."</div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="section-label">Routing Protocols</div>
+        <div class="hw-row"><div class="hw-key">OSPF (89)</div><div class="hw-val">Monitors routers for link state changes. Recalculates shortest path. Most important.</div></div>
+        <div class="hw-row"><div class="hw-key">EIGRP (88)</div><div class="hw-val">Cisco proprietary. Uses bandwidth and delay to choose best path.</div></div>
+        <div class="hw-row"><div class="hw-key">RIP</div><div class="hw-val">Counts hops only. Max 15 hops. Simple but old. Admin distance 120.</div></div>
+        <div class="hw-row"><div class="hw-key">BGP (179)</div><div class="hw-val">Routes between different organizations on the internet.</div></div>
+      </div>
+      <div class="card">
+        <div class="section-label">Router Storage</div>
+        <div class="hw-row"><div class="hw-key">Routing Table</div><div class="hw-val">Stored in RAM. Lost on reboot.</div></div>
+        <div class="hw-row"><div class="hw-key">Default Route</div><div class="hw-val">0.0.0.0 — the "if I don't know, send it here" route. Usually the gateway.</div></div>
+        <div class="hw-row"><div class="hw-key">Convergence</div><div class="hw-val">Process of routers updating tables after a network change. Can take seconds.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="hw-security" class="subsec">
+    <div class="card" style="margin-bottom:10px">
+      <div class="section-label">Wireless Security Tips ⭐</div>
+      <div class="hw-row"><div class="hw-key">Disable SSID</div><div class="hw-val">Hides network name. Outside users must know the SSID to connect. Not bulletproof but adds a layer.</div></div>
+      <div class="hw-row"><div class="hw-key">MAC Filtering</div><div class="hw-val">Only allow specific MAC addresses to connect. Whitelist approach.</div></div>
+      <div class="hw-row"><div class="hw-key">Encrypt Data</div><div class="hw-val">Even if someone intercepts your data, they can't read it without the key.</div></div>
+    </div>
+    <div class="card">
+      <div class="section-label">IPsec VPN Protocols</div>
+      <div class="hw-row"><div class="hw-key">SA</div><div class="hw-val">Security Association — generates the authentication and encryption keys</div></div>
+      <div class="hw-row"><div class="hw-key">AH</div><div class="hw-val">Authentication Header — provides authentication and integrity. NOT encryption.</div></div>
+      <div class="hw-row"><div class="hw-key">ESP</div><div class="hw-val">Encapsulating Security Payload — provides authentication, integrity, AND encryption. Full package.</div></div>
+    </div>
+  </div>
+
+  <div id="hw-qos" class="subsec">
+    <div class="card">
+      <div class="section-label">QoS — Quality of Service ⭐ Know the 3 Problems It Solves</div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
+        <div style="padding:10px;background:var(--no-bg);border-radius:8px"><div style="font-weight:700;color:var(--no-text)">Delay</div><div style="font-size:13px;color:var(--text2);margin-top:4px">Data takes too long to get from A to B. Bad for video calls and VoIP.</div></div>
+        <div style="padding:10px;background:var(--warn-bg);border-radius:8px"><div style="font-weight:700;color:var(--warn-text)">Jitter</div><div style="font-size:13px;color:var(--text2);margin-top:4px">Inconsistent delay — packets arrive at irregular intervals. Makes voice sound choppy.</div></div>
+        <div style="padding:10px;background:var(--blue-bg);border-radius:8px"><div style="font-weight:700;color:var(--blue-text)">Dropped Packets</div><div style="font-size:13px;color:var(--text2);margin-top:4px">Packets get lost in transit. QoS prioritizes important traffic (like voice) to prevent drops.</div></div>
+      </div>
+      <div style="margin-top:10px;padding:8px;background:var(--bg3);border-radius:8px;font-size:12px;color:var(--text3)">🧠 Memory trick: "DJD" — Delay, Jitter, Dropped packets. DJ drops the beat.</div>
+    </div>
+  </div>
+</div>
+
+<!-- OSI MODEL -->
+<div id="osi" class="page">
+  <h2 style="font-size:18px;font-weight:500;margin-bottom:1rem">OSI & TCP Models ⭐</h2>
+  <div class="tab-bar">
+    <button class="tab on" onclick="showOSI('osi7',this)">OSI 7 Layers</button>
+    <button class="tab" onclick="showOSI('tcp4',this)">TCP/IP 4 Layers</button>
+    <button class="tab" onclick="showOSI('data',this)">Data States</button>
+  </div>
+
+  <div id="osi-osi7" class="subsec on">
+    <div class="card" style="margin-bottom:10px">
+      <div class="section-label">OSI Model — 7 Layers — Mnemonic: "Please Do Not Throw Sausage Pizza Away"</div>
+      <div style="margin-top:8px">
+        <div class="osi-row" style="background:#f3e5f5"><div class="osi-num" style="color:#6a1a8a">7</div><div class="osi-name" style="color:#6a1a8a">Application</div><div class="osi-desc">User interface to network. DHCP, DNS, FTP, HTTP, Telnet, SMTP live here.</div></div>
+        <div class="osi-row" style="background:#e8eaf6"><div class="osi-num" style="color:#3a3a8a">6</div><div class="osi-name" style="color:#3a3a8a">Presentation</div><div class="osi-desc">Formats data. Encryption/decryption happens here. ASCII, JPEG, MP3.</div></div>
+        <div class="osi-row" style="background:#e8f0fe"><div class="osi-num" style="color:#1a4a8a">5</div><div class="osi-name" style="color:#1a4a8a">Session</div><div class="osi-desc">Keeps conversations separate. Opens and closes sessions.</div></div>
+        <div class="osi-row" style="background:#e8f5e9"><div class="osi-num" style="color:#1a5a1a">4</div><div class="osi-name" style="color:#1a5a1a">Transport</div><div class="osi-desc">TCP and UDP live here. Data segmentation. Reliable vs unreliable delivery.</div></div>
+        <div class="osi-row" style="background:#fff3e0"><div class="osi-num" style="color:#8a4a00">3</div><div class="osi-name" style="color:#8a4a00">Network</div><div class="osi-desc">IP addresses and routing. Routers live here. Packets.</div></div>
+        <div class="osi-row" style="background:#fce4ec"><div class="osi-num" style="color:#8a001a">2</div><div class="osi-name" style="color:#8a001a">Data Link</div><div class="osi-desc">MAC addresses. Frames. Switches, NICs, bridges, WAPs live here.</div></div>
+        <div class="osi-row" style="background:var(--bg3)"><div class="osi-num" style="color:var(--text)">1</div><div class="osi-name">Physical</div><div class="osi-desc">Cables, voltages, connectors, bits. Ethernet lives here. Hubs too.</div></div>
+      </div>
+      <div style="margin-top:10px;padding:8px;background:var(--warn-bg);border-radius:8px;font-size:12px;color:var(--warn-text)">⭐ Layers 1-3 = HARDWARE layers. Layers 4-7 = PROTOCOL/SOFTWARE layers.</div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="section-label">What Lives Where</div>
+        <div class="hw-row"><div class="hw-key">Routers</div><div class="hw-val">Layer 3 (Network)</div></div>
+        <div class="hw-row"><div class="hw-key">L2 Switches</div><div class="hw-val">Layer 2 (Data Link)</div></div>
+        <div class="hw-row"><div class="hw-key">L3 Switches</div><div class="hw-val">Layers 2 and 3</div></div>
+        <div class="hw-row"><div class="hw-key">Hubs</div><div class="hw-val">Layer 1 (Physical)</div></div>
+        <div class="hw-row"><div class="hw-key">WAPs</div><div class="hw-val">Layer 2 (Data Link)</div></div>
+        <div class="hw-row"><div class="hw-key">TCP/UDP</div><div class="hw-val">Layer 4 (Transport)</div></div>
+        <div class="hw-row"><div class="hw-key">Encryption</div><div class="hw-val">Layer 6 (Presentation)</div></div>
+      </div>
+      <div class="card">
+        <div class="section-label">Port Ranges</div>
+        <div class="hw-row"><div class="hw-key">0–1023</div><div class="hw-val">Well-known ports</div></div>
+        <div class="hw-row"><div class="hw-key">1024–49151</div><div class="hw-val">Registered ports (proprietary apps)</div></div>
+        <div class="hw-row"><div class="hw-key">49152–65535</div><div class="hw-val">Dynamic and private ports</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="osi-tcp4" class="subsec">
+    <div class="card" style="margin-bottom:10px">
+      <div class="section-label">TCP/IP Model — 4 Layers (Maps to OSI)</div>
+      <div style="margin-top:8px">
+        <div class="osi-row" style="background:#f3e5f5"><div class="osi-num" style="color:#6a1a8a">4</div><div class="osi-name" style="color:#6a1a8a">Application</div><div class="osi-desc">= OSI layers 5+6+7. Formatting, sessions, user interface.</div></div>
+        <div class="osi-row" style="background:#e8f5e9"><div class="osi-num" style="color:#1a5a1a">3</div><div class="osi-name" style="color:#1a5a1a">Transport</div><div class="osi-desc">= OSI layer 4. TCP and UDP. Data segmentation.</div></div>
+        <div class="osi-row" style="background:#fff3e0"><div class="osi-num" style="color:#8a4a00">2</div><div class="osi-name" style="color:#8a4a00">Internet</div><div class="osi-desc">= OSI layer 3. IP addressing and routing.</div></div>
+        <div class="osi-row" style="background:var(--bg3)"><div class="osi-num">1</div><div class="osi-name">Network Access</div><div class="osi-desc">= OSI layers 1+2. Physical media + MAC addressing + frames + bits.</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-label">TCP vs UDP — Know the Difference</div>
+      <div class="grid2" style="margin-top:6px">
+        <div style="padding:10px;background:var(--blue-bg);border-radius:8px">
+          <div style="font-weight:700;color:var(--blue-text);margin-bottom:6px">TCP — Reliable</div>
+          <div style="font-size:13px;color:var(--text2);line-height:1.6">Connection-oriented. Uses 3-way handshake. Breaks data into numbered segments. Resends lost packets. ACK required. Slower but reliable.<br><br>Use for: FTP, HTTP, email</div>
+        </div>
+        <div style="padding:10px;background:var(--warn-bg);border-radius:8px">
+          <div style="font-weight:700;color:var(--warn-text);margin-bottom:6px">UDP — Fast</div>
+          <div style="font-size:13px;color:var(--text2);line-height:1.6">Connectionless. No handshake. Just sends. No ACK. Lost packets stay lost. Faster, less overhead.<br><br>Use for: streaming, VoIP, gaming, TFTP</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="osi-data" class="subsec">
+    <div class="card">
+      <div class="section-label">Data States as It Moves Down the OSI Model</div>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">
+        <div style="display:flex;gap:10px;padding:8px;background:#e8f5e9;border-radius:8px;font-size:13px;align-items:center">
+          <div style="min-width:90px;font-weight:700;color:var(--ok-text)">Layer 4</div>
+          <div style="font-size:18px">📦</div>
+          <div><strong>Segments</strong> — data broken into numbered pieces</div>
+        </div>
+        <div style="display:flex;gap:10px;padding:8px;background:#fff3e0;border-radius:8px;font-size:13px;align-items:center">
+          <div style="min-width:90px;font-weight:700;color:#8a4a00">Layer 3</div>
+          <div style="font-size:18px">📬</div>
+          <div><strong>Packets</strong> — IP addresses added</div>
+        </div>
+        <div style="display:flex;gap:10px;padding:8px;background:#fce4ec;border-radius:8px;font-size:13px;align-items:center">
+          <div style="min-width:90px;font-weight:700;color:#8a001a">Layer 2</div>
+          <div style="font-size:18px">🖼️</div>
+          <div><strong>Frames</strong> — MAC addresses added</div>
+        </div>
+        <div style="display:flex;gap:10px;padding:8px;background:var(--bg3);border-radius:8px;font-size:13px;align-items:center">
+          <div style="min-width:90px;font-weight:700">Layer 1</div>
+          <div style="font-size:18px">⚡</div>
+          <div><strong>Bits</strong> — 1s and 0s on the wire</div>
+        </div>
+      </div>
+      <div style="margin-top:10px;padding:8px;background:var(--info-bg);border-radius:8px;font-size:12px;color:var(--info-text)">🧠 "Some People Fear Data Problems Being Transmitted" — going UP the OSI layers 1→7</div>
+    </div>
+  </div>
+</div>
+
+<!-- TROUBLESHOOTING -->
+<div id="troubleshoot" class="page">
+  <h2 style="font-size:18px;font-weight:500;margin-bottom:1rem">Troubleshooting</h2>
+  <div class="tab-bar">
+    <button class="tab on" onclick="showTS('steps',this)">7 Steps</button>
+    <button class="tab" onclick="showTS('cli',this)">CLI Commands</button>
+    <button class="tab" onclick="showTS('tools',this)">Hardware Tools</button>
+  </div>
+
+  <div id="ts-steps" class="subsec on">
+    <div class="card">
+      <div class="section-label">The 7-Step Troubleshooting Process</div>
+      <div class="tl" style="margin-top:8px">
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-title">1. Identify the Problem</div><div class="tl-desc">Ask open-ended questions. Is it one user or the whole building? Can't solve what you don't understand.</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-title">2. Establish Theory of Probable Cause</div><div class="tl-desc">What caused it? Unplugged cable? Misconfiguration? Rogue device?</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-title">3. Test the Theory</div><div class="tl-desc">If you can duplicate the problem, it's easier to solve.</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-title">4. Establish a Plan</div><div class="tl-desc">Easy fix or will it disrupt services? Plan before acting.</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-title">5. Implement Solution or Escalate</div><div class="tl-desc">Time-sensitive! If you can't solve it fast, escalate. Don't let data or money get lost.</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-title">6. Verify the Solution Worked</div><div class="tl-desc">Test before telling the customer it's fixed. Make sure you can't reproduce the problem.</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-title">7. Document the Solution</div><div class="tl-desc">Write it down in enough detail that someone else could follow the same steps.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ts-cli" class="subsec">
+    <div class="grid2">
+      <div class="card"><div class="section-label">ping</div><div style="font-size:13px;color:var(--text2);margin-top:4px;line-height:1.6">Tests connectivity. <code style="font-family:var(--mono);background:var(--bg3);padding:1px 4px;border-radius:3px">ping -t</code> = continuous ping. <code style="font-family:var(--mono);background:var(--bg3);padding:1px 4px;border-radius:3px">ping -n #</code> = specific number of pings. Use for larger sample sizes.</div></div>
+      <div class="card"><div class="section-label">tracert (Windows) / traceroute (Linux)</div><div style="font-size:13px;color:var(--text2);margin-top:4px;line-height:1.6">Shows each router hop to destination. *** = problem at that hop. Use for intermittent connectivity issues.</div></div>
+      <div class="card"><div class="section-label">pathping</div><div style="font-size:13px;color:var(--text2);margin-top:4px;line-height:1.6">Combines tracert + ping. Takes several minutes to complete. Best for deep diagnostics.</div></div>
+      <div class="card"><div class="section-label">ipconfig</div><div style="font-size:13px;color:var(--text2);margin-top:4px;line-height:1.6"><code style="font-family:var(--mono);background:var(--bg3);padding:1px 4px;border-radius:3px">/all</code> = full info including DHCP + DNS. <code style="font-family:var(--mono);background:var(--bg3);padding:1px 4px;border-radius:3px">/release</code> = releases IP (⚠️ loses connection). <code style="font-family:var(--mono);background:var(--bg3);padding:1px 4px;border-radius:3px">/renew</code> = gets new IP. <code style="font-family:var(--mono);background:var(--bg3);padding:1px 4px;border-radius:3px">/release6</code> and <code style="font-family:var(--mono);background:var(--bg3);padding:1px 4px;border-radius:3px">/renew6</code> for IPv6.</div></div>
+      <div class="card"><div class="section-label">netstat</div><div style="font-size:13px;color:var(--text2);margin-top:4px;line-height:1.6">Shows open and listening ports. <code style="font-family:var(--mono);background:var(--bg3);padding:1px 4px;border-radius:3px">-a</code> = all connections. <code style="font-family:var(--mono);background:var(--bg3);padding:1px 4px;border-radius:3px">-p</code> = filter by protocol. <code style="font-family:var(--mono);background:var(--bg3);padding:1px 4px;border-radius:3px">-s</code> = per protocol stats.</div></div>
+      <div class="card"><div class="section-label">nslookup</div><div style="font-size:13px;color:var(--text2);margin-top:4px;line-height:1.6">DNS lookup tool. Shows MX records, DNS server addresses. Linux equivalent: <code style="font-family:var(--mono);background:var(--bg3);padding:1px 4px;border-radius:3px">dig</code> or <code style="font-family:var(--mono);background:var(--bg3);padding:1px 4px;border-radius:3px">host</code>.</div></div>
+      <div class="card"><div class="section-label">Linux-only Commands</div><div style="font-size:13px;color:var(--text2);margin-top:4px;line-height:1.6"><code style="font-family:var(--mono);background:var(--bg3);padding:1px 4px;border-radius:3px">ip addr</code> = show IPs. <code style="font-family:var(--mono);background:var(--bg3);padding:1px 4px;border-radius:3px">tracepath</code> = like tracert. <code style="font-family:var(--mono);background:var(--bg3);padding:1px 4px;border-radius:3px">arp</code> = show MAC addresses. <code style="font-family:var(--mono);background:var(--bg3);padding:1px 4px;border-radius:3px">netstat</code> = no -a needed on Linux.</div></div>
+      <div class="card"><div class="section-label">telnet vs ssh</div><div style="font-size:13px;color:var(--text2);margin-top:4px;line-height:1.6">Telnet (23) = remote connection, NOT secure, sends data in clear text, disabled by default in Windows. SSH (22) = encrypted remote connection. Always prefer SSH.</div></div>
+    </div>
+  </div>
+
+  <div id="ts-tools" class="subsec">
+    <div class="grid2">
+      <div class="card"><div class="section-label">Multimeter</div><div style="font-size:13px;color:var(--text2);margin-top:4px;line-height:1.6">Measures electrical: <strong style="color:var(--text)">Voltage, Current, Resistance.</strong> NOT for testing ethernet cables.</div></div>
+      <div class="card"><div class="section-label">Cable Tester</div><div style="font-size:13px;color:var(--text2);margin-top:4px;line-height:1.6">Tests ethernet cables. Tells you: (1) straight-through or crossover, (2) whether there's a break inside. Use this to test ethernet, NOT a multimeter.</div></div>
+      <div class="card"><div class="section-label">Toner (Tone Generator)</div><div style="font-size:13px;color:var(--text2);margin-top:4px;line-height:1.6">Traces copper cables through walls. Two-piece tool: tone generator on one end + probe on other. Identifies which cable terminates where in a 110 block.</div></div>
+      <div class="card"><div class="section-label">TDR vs OTDR ⭐</div><div style="font-size:13px;color:var(--text2);margin-top:4px;line-height:1.6"><strong style="color:var(--text)">TDR</strong> = for copper cables. <strong style="color:var(--text)">OTDR (Optical TDR)</strong> = for fiber optic cables. Sends signal down cable — if break, signal bounces back. Also measures cable length and signal attenuation. TDR does NOT work on fiber.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MEMORY TRICKS -->
+<div id="memory" class="page">
+  <h2 style="font-size:18px;font-weight:500;margin-bottom:1rem">Memory Tricks 🧠</h2>
+  <div class="grid2">
+    <div class="card"><div class="mem-lbl">OSI Model</div><div class="mem-head">"Please Do Not Throw Sausage Pizza Away"</div><div class="mem-tip">Physical, Data Link, Network, Transport, Session, Presentation, Application (layers 1→7)</div></div>
+    <div class="card"><div class="mem-lbl">802.11</div><div class="mem-head">"A Bad G Network ACcelerates"</div><div class="mem-tip">802.11a (54/5GHz), b (11/2.4), g (54/2.4), n (600/dual), ac (1.3Gbps/5GHz)</div></div>
+    <div class="card"><div class="mem-lbl">CAT6 trap</div><div class="mem-head">CAT6 = short. CAT6A = all the way.</div><div class="mem-tip">CAT6 = 10Gbps but only 55m. CAT6A = 10Gbps at full 100m. The "A" = Augmented = goes All the way.</div></div>
+    <div class="card"><div class="mem-lbl">QoS</div><div class="mem-head">"DJ Drops" — Delay, Jitter, Dropped Packets</div><div class="mem-tip">QoS fixes these 3 things. DJ drops the beat = bad. QoS stops the drops.</div></div>
+    <div class="card"><div class="mem-lbl">IPv6 fe80::</div><div class="mem-head">fe80:: = stuck on LAN</div><div class="mem-tip">Link-local. Auto-assigned. Cannot reach internet. Like APIPA for IPv6. If server has fe80:: it can't hit the internet — needs global unicast (starts 2 or 3).</div></div>
+    <div class="card"><div class="mem-lbl">DNS</div><div class="mem-head">A=address, AAAA=bigger, PTR=reverse, MX=mail</div><div class="mem-tip">CNAME=nickname/alias, SOA=zone boss, SRV=service locator. PTR points backwards.</div></div>
+    <div class="card"><div class="mem-lbl">NAT</div><div class="mem-head">PAT = your home router right now</div><div class="mem-tip">All your devices share ONE public IP. Router tracks them by port number. PAT = NAT overload.</div></div>
+    <div class="card"><div class="mem-lbl">Subnetting</div><div class="mem-head">/30 = router cable. /24 = neighborhood.</div><div class="mem-tip">/30 = 2 hosts = point-to-point router link. /24 = 254 hosts = typical office. /8 = huge company. More slash = smaller network.</div></div>
+    <div class="card"><div class="mem-lbl">Admin Distance</div><div class="mem-head">0=direct, 1=static, 120=RIP, 255=unknown</div><div class="mem-tip">Lower number = more trusted. 0 is perfect trust ("I'm directly connected"). 255 = ignore this route.</div></div>
+    <div class="card"><div class="mem-lbl">Switching</div><div class="mem-head">Store = slow + safe. Cut = fast + risky. Fragment = middle ground.</div><div class="mem-tip">Fragment-free = first 64 bits only. Catches collision fragments without full frame check.</div></div>
+    <div class="card"><div class="mem-lbl">Cloud</div><div class="mem-head">IaaS=building, PaaS=kitchen, SaaS=restaurant</div><div class="mem-tip">IaaS: you manage OS up. PaaS: you just write code. SaaS: you just use the app. More "as a Service" = less you manage.</div></div>
+    <div class="card"><div class="mem-lbl">TDR</div><div class="mem-head">TDR=copper. OTDR=fiber (O=Optical)</div><div class="mem-tip">A TDR cannot test fiber optic. That's an OTDR. Classic exam trap: "TDR used for fiber" = NO.</div></div>
+  </div>
+</div>
+
+<!-- CHEAT SHEET -->
+<div id="cheatsheet" class="page">
+  <h2 style="font-size:18px;font-weight:500;margin-bottom:1rem">Port Cheat Sheet</h2>
+  <div class="grid2">
+    <div class="card"><div class="section-label">File Transfer</div>
+      <div class="cs-row"><span class="cs-port">20</span><span class="cs-proto">FTP — data</span></div>
+      <div class="cs-row"><span class="cs-port">21</span><span class="cs-proto">FTP — control</span></div>
+      <div class="cs-row"><span class="cs-port">22</span><span class="cs-proto">SSH / SFTP</span></div>
+      <div class="cs-row"><span class="cs-port">69</span><span class="cs-proto">TFTP (UDP, no auth)</span></div>
+      <div class="cs-row"><span class="cs-port">989</span><span class="cs-proto">FTPS data</span></div>
+      <div class="cs-row"><span class="cs-port">990</span><span class="cs-proto">FTPS control</span></div>
+    </div>
+    <div class="card"><div class="section-label">Email</div>
+      <div class="cs-row"><span class="cs-port">25</span><span class="cs-proto">SMTP — send mail</span></div>
+      <div class="cs-row"><span class="cs-port">110</span><span class="cs-proto">POP3 — downloads mail</span></div>
+      <div class="cs-row"><span class="cs-port">143</span><span class="cs-proto">IMAP — keeps on server</span></div>
+      <div class="cs-row"><span class="cs-port">587</span><span class="cs-proto">MSA — mail submission</span></div>
+      <div class="cs-row"><span class="cs-port">993</span><span class="cs-proto">IMAPS (secure)</span></div>
+      <div class="cs-row"><span class="cs-port">995</span><span class="cs-proto">POP3S (secure)</span></div>
+    </div>
+    <div class="card"><div class="section-label">Web & Directory</div>
+      <div class="cs-row"><span class="cs-port">53</span><span class="cs-proto">DNS</span></div>
+      <div class="cs-row"><span class="cs-port">67</span><span class="cs-proto">DHCP server</span></div>
+      <div class="cs-row"><span class="cs-port">68</span><span class="cs-proto">DHCP client</span></div>
+      <div class="cs-row"><span class="cs-port">80</span><span class="cs-proto">HTTP</span></div>
+      <div class="cs-row"><span class="cs-port">443</span><span class="cs-proto">HTTPS / SSTP</span></div>
+      <div class="cs-row"><span class="cs-port">389</span><span class="cs-proto">LDAP</span></div>
+      <div class="cs-row"><span class="cs-port">636</span><span class="cs-proto">LDAPS (secure)</span></div>
+    </div>
+    <div class="card"><div class="section-label">Remote Access & Mgmt</div>
+      <div class="cs-row"><span class="cs-port">23</span><span class="cs-proto">Telnet (NOT secure)</span></div>
+      <div class="cs-row"><span class="cs-port">161</span><span class="cs-proto">SNMP manager</span></div>
+      <div class="cs-row"><span class="cs-port">162</span><span class="cs-proto">SNMP agent/trap</span></div>
+      <div class="cs-row"><span class="cs-port">3389</span><span class="cs-proto">RDP — remote desktop</span></div>
+      <div class="cs-row"><span class="cs-port">5060</span><span class="cs-proto">SIP — VoIP</span></div>
+      <div class="cs-row"><span class="cs-port">5061</span><span class="cs-proto">SIP-TLS — secure VoIP</span></div>
+    </div>
+    <div class="card"><div class="section-label">Routing Protocols</div>
+      <div class="cs-row"><span class="cs-port">88</span><span class="cs-proto">EIGRP</span></div>
+      <div class="cs-row"><span class="cs-port">89</span><span class="cs-proto">OSPF (link-state)</span></div>
+      <div class="cs-row"><span class="cs-port">179</span><span class="cs-proto">BGP (between orgs)</span></div>
+    </div>
+    <div class="card"><div class="section-label">VPN & Tunneling ⭐ NEW</div>
+      <div class="cs-row"><span class="cs-port">500</span><span class="cs-proto">ISAKMP/IKE (IPsec)</span></div>
+      <div class="cs-row"><span class="cs-port">1701</span><span class="cs-proto">L2TP (UDP)</span></div>
+      <div class="cs-row"><span class="cs-port">1723</span><span class="cs-proto">PPTP (TCP/UDP)</span></div>
+      <div class="cs-row"><span class="cs-port">443</span><span class="cs-proto">SSTP (uses HTTPS port)</span></div>
+      <div class="cs-row"><span class="cs-port">4500</span><span class="cs-proto">ISAKMP/IKE NAT</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- FULL QUIZ -->
+<div id="quiz" class="page">
+  <h2 style="font-size:18px;font-weight:500;margin-bottom:.5rem">Full Practice Quiz</h2>
+  <p style="font-size:13px;color:var(--text2);margin-bottom:1rem">All 5 exam domains including new hardware + OSI questions. Concept-based — no math from scratch.</p>
+  <div class="score-row"><span class="sc c" id="fq-c">correct: 0</span><span class="sc w" id="fq-w">wrong: 0</span></div>
+  <div class="progress-wrap"><div class="progress-fill" id="fq-prog" style="width:0%"></div></div>
+  <div class="quiz-q" id="fq-q">Loading...</div>
+  <div class="q-opts" id="fq-opts"></div>
+  <div class="q-explain" id="fq-ex"></div>
+  <button class="q-next" id="fq-next" onclick="nextFQ()">next question →</button>
+</div>
+
+</div><!-- end main -->
+<footer>ITS Networking Study Hub v3 · Built in high school for the Certiport IT Specialist: Networking exam · Works offline</footer>
+
+<script>
+// STATE FLAGS (declared early so goPage can reference them)
+let subBuilt=false, fqStarted=false, sqStarted=false;
+
+// PAGE NAV
+function goPage(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  if(btn) btn.classList.add('on');
+  if(id==='quiz'&&!fqStarted) startFQ();
+  if(id==='subnet'&&!subBuilt) buildSubnet();
+}
+function showInfra(id,btn){
+  document.querySelectorAll('#infra .subsec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('#infra .tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('inf-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+function showHW(id,btn){
+  document.querySelectorAll('#hardware .subsec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('#hardware .tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('hw-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+function showOSI(id,btn){
+  document.querySelectorAll('#osi .subsec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('#osi .tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('osi-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+function showTS(id,btn){
+  document.querySelectorAll('#troubleshoot .subsec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('#troubleshoot .tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('ts-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+function showSub(id,btn){
+  document.querySelectorAll('#subnet .subsec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('#subnet .tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('sub-'+id).classList.add('on');
+  btn.classList.add('on');
+  if(id==='squiz'&&!sqStarted){startSQ();sqStarted=true;}
+}
+
+// FLASHCARDS
+const allCards=[
+  {port:'20',proto:'FTP — File Transfer (Data)',cat:'file',explain:'Port 20 carries the actual file data. Port 21 handles commands/control.'},
+  {port:'21',proto:'FTP — File Transfer (Control)',cat:'file',explain:'Port 21 manages the FTP session. Port 20 carries the data.'},
+  {port:'22',proto:'SSH / SFTP',cat:'remote',explain:'Secure Shell — encrypted remote access. Also used for SFTP (secure file transfer). Always prefer over Telnet.'},
+  {port:'23',proto:'Telnet',cat:'remote',explain:'Remote connection — NOT secure. Sends data in plain text. Disabled by default in Windows. Use SSH instead.'},
+  {port:'25',proto:'SMTP — Send Mail',cat:'email',explain:'Simple Mail Transfer Protocol — for SENDING email between servers.'},
+  {port:'53',proto:'DNS',cat:'web',explain:'Domain Name System — translates hostnames to IP addresses. Uses both UDP (queries) and TCP (zone transfers).'},
+  {port:'67',proto:'DHCP — Server receives',cat:'web',explain:'DHCP server listens on 67. It assigns IP, subnet mask, gateway, and DNS to devices.'},
+  {port:'68',proto:'DHCP — Client receives',cat:'web',explain:'DHCP client listens on 68 for responses from the server.'},
+  {port:'69',proto:'TFTP — Trivial File Transfer',cat:'file',explain:'UDP-based, no authentication. Simple and fast. Used for small transfers like router configs.'},
+  {port:'80',proto:'HTTP',cat:'web',explain:'HyperText Transfer Protocol — unencrypted web traffic. Default when you type a URL without https.'},
+  {port:'88',proto:'EIGRP',cat:'routing',explain:'Enhanced Interior Gateway Routing Protocol. Cisco proprietary. Uses bandwidth and delay.'},
+  {port:'89',proto:'OSPF — Link State',cat:'routing',explain:'Open Shortest Path First. Monitors routers for link state changes and recalculates best path.'},
+  {port:'110',proto:'POP3 — Downloads Mail',cat:'email',explain:'Post Office Protocol 3 — downloads mail FROM server to device, usually deletes from server after.'},
+  {port:'143',proto:'IMAP — Keeps Mail on Server',cat:'email',explain:'Internet Message Access Protocol — mail stays on server. Best for multiple devices. Most secure email option.'},
+  {port:'161',proto:'SNMP Manager',cat:'remote',explain:'Simple Network Management Protocol — manager queries devices for stats and status.'},
+  {port:'162',proto:'SNMP Agent / Trap',cat:'remote',explain:'SNMP — devices send alerts/traps to the manager on port 162.'},
+  {port:'179',proto:'BGP — Border Gateway',cat:'routing',explain:'Border Gateway Protocol — routes between different organizations on the internet. The backbone of internet routing.'},
+  {port:'389',proto:'LDAP',cat:'web',explain:'Lightweight Directory Access Protocol — queries directory services like Active Directory.'},
+  {port:'443',proto:'HTTPS / SSTP',cat:'web',explain:'Encrypted web traffic (HTTPS). Also used by SSTP VPN (Secure Socket Tunneling Protocol).'},
+  {port:'500',proto:'ISAKMP / IKE',cat:'vpn',explain:'Internet Security Association Key Management Protocol — used in IPsec VPN setup.'},
+  {port:'587',proto:'MSA — Mail Submission',cat:'email',explain:'Mail Submission Agent — the modern port for submitting outgoing email from a client.'},
+  {port:'636',proto:'LDAPS — Secure LDAP',cat:'web',explain:'LDAP over SSL/TLS — encrypted directory queries.'},
+  {port:'989',proto:'FTPS Data',cat:'file',explain:'FTP over Implicit TLS — encrypted FTP, data channel.'},
+  {port:'990',proto:'FTPS Control',cat:'file',explain:'FTP over Implicit TLS — encrypted FTP, control channel.'},
+  {port:'993',proto:'IMAPS — Secure IMAP',cat:'email',explain:'IMAP over SSL — encrypted version of IMAP.'},
+  {port:'995',proto:'POP3S — Secure POP3',cat:'email',explain:'POP3 over SSL — encrypted version of POP3.'},
+  {port:'1701',proto:'L2TP — VPN Tunneling',cat:'vpn',explain:'Layer 2 Tunneling Protocol — VPN tunneling. UDP. Often combined with IPsec for security.'},
+  {port:'1723',proto:'PPTP — VPN Tunneling',cat:'vpn',explain:'Point-to-Point Tunneling Protocol — older VPN protocol. TCP/UDP. Less secure than L2TP/IPsec.'},
+  {port:'3389',proto:'RDP — Remote Desktop',cat:'remote',explain:'Remote Desktop Protocol — Windows remote desktop. Full exclusive access (not like remote assistance).'},
+  {port:'4500',proto:'ISAKMP / IKE NAT',cat:'vpn',explain:'IPsec NAT traversal — used when IPsec VPN traffic crosses a NAT device.'},
+  {port:'5060',proto:'SIP — VoIP',cat:'voip',explain:'Session Initiation Protocol — sets up VoIP calls.'},
+  {port:'5061',proto:'SIP-TLS — Secure VoIP',cat:'voip',explain:'SIP over TLS — encrypted VoIP signaling.'},
+];
+
+const cats=[...new Set(allCards.map(c=>c.cat))];
+let activeCat='all',fcOrder=[],fcIdx=0,fcFlipped=false,fcMode='port';
+
+function buildFCFilter(){
+  const f=document.getElementById('fc-filter');
+  ['all',...cats].forEach(cat=>{
+    const b=document.createElement('button');
+    b.className='fc-tag'+(cat==='all'?' on':'');
+    b.textContent=cat==='all'?'all':cat;
+    b.onclick=()=>{activeCat=cat;document.querySelectorAll('.fc-tag').forEach(x=>x.classList.remove('on'));b.classList.add('on');resetFC();};
+    f.appendChild(b);
+  });
+}
+function getFiltered(){return activeCat==='all'?allCards:allCards.filter(c=>c.cat===activeCat);}
+function resetFC(){const cards=getFiltered();fcOrder=cards.map((_,i)=>i);fcIdx=0;fcFlipped=false;showFC();}
+function showFC(){
+  const cards=getFiltered();if(!cards.length)return;
+  const c=cards[fcOrder[fcIdx%fcOrder.length]];
+  document.getElementById('fc-card').style.background='var(--bg2)';
+  if(fcMode==='port'){
+    document.getElementById('fc-front').style.display='';
+    document.getElementById('fc-back').style.display='none';
+    document.getElementById('fc-port').textContent=c.port;
+    document.getElementById('fc-flip').textContent='tap to flip';
+  } else {
+    document.getElementById('fc-front').style.display='none';
+    document.getElementById('fc-back').style.display='';
+    document.getElementById('fc-proto').textContent=c.proto;
+    document.getElementById('fc-explain').textContent='what port? tap to see';
+    document.getElementById('fc-flip').textContent='tap to flip';
+  }
+  fcFlipped=false;
+  document.getElementById('fc-count').textContent=(fcIdx%getFiltered().length+1)+' of '+getFiltered().length;
+}
+function flipCard(){
+  const cards=getFiltered();const c=cards[fcOrder[fcIdx%fcOrder.length]];
+  fcFlipped=!fcFlipped;
+  if(fcMode==='port'){
+    if(fcFlipped){document.getElementById('fc-front').style.display='none';document.getElementById('fc-back').style.display='';document.getElementById('fc-proto').textContent=c.proto;document.getElementById('fc-explain').textContent=c.explain;document.getElementById('fc-flip').textContent='tap to flip back';}
+    else{document.getElementById('fc-front').style.display='';document.getElementById('fc-back').style.display='none';document.getElementById('fc-flip').textContent='tap to flip';}
+  } else {
+    if(fcFlipped){document.getElementById('fc-back').style.display='';document.getElementById('fc-proto').textContent=c.port;document.getElementById('fc-explain').textContent=c.explain;document.getElementById('fc-flip').textContent='tap to flip back';}
+    else{document.getElementById('fc-back').style.display='';document.getElementById('fc-proto').textContent=c.proto;document.getElementById('fc-explain').textContent='what port? tap to see';document.getElementById('fc-flip').textContent='tap to flip';}
+  }
+}
+function nextCard(){fcIdx=(fcIdx+1)%getFiltered().length;fcFlipped=false;showFC();}
+function prevCard(){fcIdx=(fcIdx-1+getFiltered().length)%getFiltered().length;fcFlipped=false;showFC();}
+function shuffleCards(){const cards=getFiltered();for(let i=fcOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fcOrder[i],fcOrder[j]]=[fcOrder[j],fcOrder[i]];}fcIdx=0;showFC();}
+function toggleFcMode(){fcMode=fcMode==='port'?'name':'port';document.getElementById('fc-mode-btn').textContent=fcMode==='port'?'switch: guess port from name':'switch: guess protocol from port';resetFC();}
+
+buildFCFilter();resetFC();
+
+// SUBNETTING
+const subnets=[
+  {cidr:8,mask:'255.0.0.0',hosts:'16 million',color:'#1a4a8a',tc:'#fff',story:'The Ocean — a massive company like a Fortune 500. Class A. 10.x.x.x is here.',label:'/8'},
+  {cidr:16,mask:'255.255.0.0',hosts:'65,534',color:'#2a7a5a',tc:'#fff',story:'The City — 172.16-31.x.x private range. Thousands of hosts. Medium-large org.',label:'/16'},
+  {cidr:24,mask:'255.255.255.0',hosts:'254',color:'#6a3a9a',tc:'#fff',story:'The Neighborhood — 192.168.x.x. The most common subnet ever. Your home network is probably this.',label:'/24'},
+  {cidr:25,mask:'255.255.255.128',hosts:'126',color:'#c06020',tc:'#fff',story:'Half a Neighborhood — splits /24 exactly in half. The 128 cuts the last octet.',label:'/25'},
+  {cidr:26,mask:'255.255.255.192',hosts:'62',color:'#c03030',tc:'#fff',story:'City Block — /24 split into 4 blocks of 62. Good for 50-60 devices.',label:'/26'},
+  {cidr:27,mask:'255.255.255.224',hosts:'30',color:'#207a30',tc:'#fff',story:'Small Office — 30 hosts. Good for a department.',label:'/27'},
+  {cidr:28,mask:'255.255.255.240',hosts:'14',color:'#407a20',tc:'#fff',story:'Server Room — 14 hosts. Tiny cluster of servers.',label:'/28'},
+  {cidr:29,mask:'255.255.255.248',hosts:'6',color:'#707020',tc:'#fff',story:'Tiny Cluster — 6 hosts. Small group of devices.',label:'/29'},
+  {cidr:30,mask:'255.255.255.252',hosts:'2',color:'#606060',tc:'#fff',story:'The Cable — ALWAYS a point-to-point link between two routers. Only 2 hosts. See /30, think router cable.',label:'/30'},
+];
+function buildSubnet(){
+  subBuilt=true;
+  const sc=document.getElementById('strip-container');
+  sc.innerHTML='';
+  subnets.forEach((s,i)=>{
+    const pct=Math.max(10,(s.hosts==='16 million'?100:s.hosts==='65,534'?85:s.hosts==='254'?70:s.hosts==='126'?56:s.hosts==='62'?42:s.hosts==='30'?28:s.hosts==='14'?18:s.hosts==='6'?12:8));
+    const row=document.createElement('div');
+    row.style.cssText='margin-bottom:6px;cursor:pointer';
+    row.innerHTML=`<div class="color-bar" style="width:${pct}%;background:${s.color};color:${s.tc}">${s.label} — ${s.hosts} hosts</div>`;
+    row.onclick=()=>{
+      document.querySelectorAll('.sub-detail').forEach(x=>x.remove());
+      const d=document.createElement('div');
+      d.className='sub-detail card';d.style.cssText='margin-bottom:8px;border-color:'+s.color;
+      d.innerHTML=`<div style="font-weight:700;color:${s.color};margin-bottom:4px">${s.label} — ${s.mask}</div><div style="font-size:13px;color:var(--text2);line-height:1.6">${s.story}</div>`;
+      sc.insertBefore(d,sc.children[i+1]||null);
+    };
+    sc.appendChild(row);
+  });
+  buildLearnCards();
+}
+function buildLearnCards(){
+  const lc=document.getElementById('learn-cards');
+  lc.innerHTML='';
+  subnets.forEach(s=>{
+    const d=document.createElement('div');
+    d.className='card';d.style.cssText='margin-bottom:8px;border-left:4px solid '+s.color;
+    d.innerHTML=`<div style="font-weight:700;color:${s.color};font-size:15px;margin-bottom:4px">${s.label} · ${s.mask}</div><div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px">${s.hosts} hosts</div><div style="font-size:13px;color:var(--text2);line-height:1.6">${s.story}</div>`;
+    lc.appendChild(d);
+  });
+}
+
+// SUBNET QUIZ
+const sqBank=[
+  {q:'A network has /24 — how many usable hosts?',opts:['126','254','62','14'],ans:1,ex:'/24 = 255.255.255.0 = the purple neighborhood. 254 usable hosts. Most common subnet.',c:'#6a3a9a',tc:'#fff'},
+  {q:'You see a /30 subnet. What is it used for?',opts:['Large office LAN','Point-to-point router link','Class A network','Wireless network'],ans:1,ex:'/30 = 2 usable hosts = exactly one IP per router end. ALWAYS means router-to-router cable.'},
+  {q:'Your team has 50 computers. Which subnet fits best?',opts:['/24 — 254 hosts','/26 — 62 hosts','/27 — 30 hosts','/30 — 2 hosts'],ans:1,ex:'/26 gives 62 hosts — fits 50 with room to grow. /27 (30) is too small. /24 wastes addresses.',c:'#c03030',tc:'#fff'},
+  {q:'What subnet mask is /25?',opts:['255.255.255.0','255.255.255.128','255.255.255.192','255.255.255.240'],ans:1,ex:'/25 = 255.255.255.128. The 128 splits the last octet in half. 126 usable hosts.',c:'#c06020',tc:'#fff'},
+  {q:'Which private IP range is /8 (the ocean)?',opts:['192.168.x.x','10.x.x.x','172.16-31.x.x','169.254.x.x'],ans:1,ex:'10.x.x.x is the Class A private range — /8. 192.168 is /24. 172.16-31 is /16.',c:'#1a4a8a',tc:'#fff'},
+  {q:'What is the subnet mask for /26?',opts:['255.255.255.0','255.255.255.128','255.255.255.192','255.255.255.240'],ans:2,ex:'/26 = 255.255.255.192 — the red city block. 62 usable hosts.'},
+  {q:'169.254.x.x appearing on a device means what?',opts:['IPv6 is enabled','DHCP server not found — APIPA assigned','NAT is configured','VPN is active'],ans:1,ex:'169.254.x.x = APIPA (Automatic Private IP Addressing). Device could not reach DHCP server.'},
+];
+let sqOrder=[],sqIdx=0,sqC=0,sqW=0,sqAnswered=false;
+function startSQ(){sqOrder=sqBank.map((_,i)=>i).sort(()=>Math.random()-.5);sqIdx=0;sqC=0;sqW=0;loadSQ();}
+function loadSQ(){
+  sqAnswered=false;
+  const q=sqBank[sqOrder[sqIdx%sqOrder.length]];
+  document.getElementById('sq-hint').style.display='none';
+  document.getElementById('sq-q').textContent=q.q;
+  const opts=document.getElementById('sq-opts');opts.innerHTML='';
+  document.getElementById('sq-ex').style.display='none';
+  document.getElementById('sq-next').style.display='none';
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');b.className='q-opt';b.textContent=o;
+    b.onclick=()=>{if(sqAnswered)return;sqAnswered=true;
+      if(i===q.ans){b.classList.add('correct');sqC++;document.getElementById('sq-c').textContent='correct: '+sqC;}
+      else{b.classList.add('wrong');opts.children[q.ans].classList.add('correct');sqW++;document.getElementById('sq-w').textContent='wrong: '+sqW;}
+      document.getElementById('sq-ex').textContent=q.ex;document.getElementById('sq-ex').style.display='block';
+      document.getElementById('sq-next').style.display='block';
+    };
+    opts.appendChild(b);
+  });
+}
+function nextSQ(){sqIdx=(sqIdx+1)%sqBank.length;loadSQ();}
+
+// FULL QUIZ
+const fqBank=[
+  // Infrastructure
+  {q:'A server has IPv6 address fe80::1. Why can\'t it reach the internet?',opts:['IPv6 cannot route to the internet','fe80:: is link-local — LAN only, cannot leave the network','The address syntax is wrong','IPv6 requires NAT to work'],ans:1,ex:'fe80:: = link-local. Auto-assigned. Cannot leave the local network. Need global unicast (starts with 2 or 3) for internet access.'},
+  {q:'What DNS record maps a hostname to an IPv6 address?',opts:['A record','PTR record','AAAA record','MX record'],ans:2,ex:'AAAA = hostname → IPv6. Four A\'s because IPv6 is 4× bigger than IPv4. A record = hostname → IPv4.'},
+  {q:'Your home has 20 devices sharing one public IP. What NAT type?',opts:['Static NAT','Dynamic NAT','PAT (Port Address Translation)','NAT64'],ans:2,ex:'PAT (NAT overload) lets MANY devices share ONE public IP, tracked by port numbers. This is how every home router works.'},
+  {q:'Which file resolves hostnames to IPs BEFORE DNS is checked?',opts:['LMHOSTS','WINS','HOSTS file','ARP cache'],ans:2,ex:'The HOSTS file maps hostnames → IPs statically and is checked before DNS. LMHOSTS is for NetBIOS names — different.'},
+  {q:'A device shows 169.254.x.x. What does this mean?',opts:['The device has a static IP','DHCP server was not found — APIPA assigned this','The device is using IPv6','NAT is working correctly'],ans:1,ex:'169.254.x.x = APIPA — Automatic Private IP Addressing. Assigned when device cannot reach DHCP server.'},
+  {q:'Which cloud model do you use when you just use Gmail or Microsoft 365?',opts:['IaaS','PaaS','SaaS','HaaS'],ans:2,ex:'SaaS = Software as a Service. You just use the app. Provider manages everything. Gmail, M365, Salesforce are examples.'},
+  {q:'AWS EC2 where you manage your own OS is an example of what?',opts:['SaaS','PaaS','IaaS','DaaS'],ans:2,ex:'IaaS = Infrastructure as a Service. You rent the raw compute/storage and manage the OS and software yourself.'},
+  // Hardware
+  {q:'CAT6 cable supports 10 Gbps but has which distance limitation?',opts:['100 meters','55 meters','70 meters','200 meters'],ans:1,ex:'CAT6 = 10 Gbps but ONLY 55m — classic exam trap! CAT6A = 10 Gbps at full 100m. The A = Augmented = goes All the way.'},
+  {q:'Which switching method stores only the first 64 bits of a frame?',opts:['Store-and-forward','Cut-through','Fragment-free','MAC-forward'],ans:2,ex:'Fragment-free = hybrid method. Stores first 64 bits (catches collision fragments), then forwards. Faster than store-and-forward, safer than cut-through.'},
+  {q:'A device is plugged into itself causing network issues. What is this called?',opts:['Collision','Broadcast Storm','Jitter','Crosstalk'],ans:1,ex:'A broadcast storm occurs when a device is physically plugged into itself, creating a loop. STP (Spanning Tree Protocol) prevents this.'},
+  {q:'QoS addresses which three problems?',opts:['Speed, Bandwidth, Latency','Delay, Jitter, Dropped Packets','Crosstalk, EMI, Interference','Routing, Switching, Bridging'],ans:1,ex:'QoS solves Delay, Jitter, and Dropped Packets. Memory trick: "DJ Drops" — DJ drops the beat = bad. QoS stops the drops.'},
+  {q:'Which tool is used to find faults in fiber optic cables?',opts:['TDR','Cable tester','OTDR','Multimeter'],ans:2,ex:'OTDR (Optical TDR) = fiber optic. TDR = copper cables. Classic trap: TDR used for fiber = NO. The O stands for Optical.'},
+  {q:'What does a cable tester tell you?',opts:['Voltage in the cable','If it\'s straight-through or crossover AND if there\'s a break','Signal attenuation over distance','Wireless interference levels'],ans:1,ex:'Cable tester = (1) straight-through or crossover type, (2) whether there\'s a break inside. NOT a multimeter — multimeter measures voltage/current/resistance.'},
+  {q:'802.11ac supports what maximum speed?',opts:['54 Mbps','600 Mbps','1.3 Gbps','11 Mbps'],ans:2,ex:'802.11ac = 1.3 Gbps on 5 GHz. The mnemonic: "A Bad G Network ACcelerates" — ac is the fastest standard on the exam.'},
+  {q:'What are the three types of switch ports?',opts:['Fast, Gigabit, Uplink','Trunk, Access, Voice Access','Managed, Unmanaged, Virtual','L2, L3, Backplane'],ans:1,ex:'Trunk = connects switches, carries multiple VLANs. Access = normal end-device port, one VLAN. Voice Access = dedicated for VoIP devices.'},
+  // OSI Model
+  {q:'At which OSI layer does encryption occur?',opts:['Application (7)','Presentation (6)','Session (5)','Transport (4)'],ans:1,ex:'Encryption = Presentation layer (6). It changes how data is PRESENTED. Formats include ASCII, JPEG, MP3.'},
+  {q:'Which OSI layer handles IP addresses and routing?',opts:['Layer 2 — Data Link','Layer 3 — Network','Layer 4 — Transport','Layer 5 — Session'],ans:1,ex:'Layer 3 = Network layer. IP addresses and routing live here. Routers operate at Layer 3.'},
+  {q:'Data moving down the OSI model goes through which states?',opts:['Bits → Frames → Packets → Segments','Segments → Packets → Frames → Bits','Frames → Segments → Bits → Packets','Packets → Bits → Frames → Segments'],ans:1,ex:'Layer 4→3→2→1: Segments (transport) → Packets (network, IP added) → Frames (data link, MAC added) → Bits (physical).'},
+  {q:'Routers operate at which OSI layer?',opts:['Layer 1','Layer 2','Layer 3','Layer 4'],ans:2,ex:'Routers = Layer 3 (Network). They use IP addresses. Switches = Layer 2 (MAC). Hubs = Layer 1 (physical).'},
+  {q:'TCP is which OSI layer?',opts:['Layer 3','Layer 4','Layer 5','Layer 6'],ans:1,ex:'TCP and UDP live at Layer 4 = Transport layer. This layer handles segmentation and reliable vs unreliable delivery.'},
+  // Protocols
+  {q:'POP3 vs IMAP — key difference?',opts:['POP3 is encrypted, IMAP is not','POP3 downloads and usually deletes mail; IMAP keeps it on the server','They are identical','POP3 uses port 143'],ans:1,ex:'POP3 (110) downloads and removes mail. IMAP (143) keeps mail on server — better for multiple devices. IMAP is more secure.'},
+  {q:'Which VPN tunneling protocol uses port 1701?',opts:['PPTP','SSTP','L2TP','IPsec'],ans:2,ex:'L2TP = UDP port 1701. PPTP = TCP/UDP port 1723. SSTP = TCP port 443 (same as HTTPS). Know all three!'},
+  {q:'OSPF routing protocol does what?',opts:['Counts hops to find best route','Monitors link state changes and recalculates shortest path','Routes between different organizations','Uses bandwidth only to choose routes'],ans:1,ex:'OSPF = Open Shortest Path First. Monitors routers for link state changes. Port 89. Most important routing protocol on the exam.'},
+  {q:'Admin distance of a directly connected route?',opts:['1','0','120','255'],ans:1,ex:'Directly connected = 0 (perfect trust). Static = 1. RIP = 120. Unknown = 255. Lower = more trusted.'},
+  {q:'Default IPv4 gateway route address?',opts:['255.255.255.255','127.0.0.1','0.0.0.0','192.168.0.1'],ans:2,ex:'0.0.0.0 = the default route. "If I don\'t know where to send it, send it here." Usually the gateway/router.'},
+  // Troubleshooting
+  {q:'Which ping command runs continuously until stopped?',opts:['ping -n','ping -t','ping -a','ping -l'],ans:1,ex:'ping -t = continuous ping, runs until you press Ctrl+C. ping -n # = specific number of pings. Both used for larger sample sizes.'},
+  {q:'Which command shows each router hop to a destination?',opts:['ipconfig','netstat','tracert / traceroute','pathping'],ans:2,ex:'tracert (Windows) or traceroute (Linux) shows each hop. *** means a problem at that hop. Use for intermittent connectivity issues.'},
+  {q:'ipconfig /release does what?',opts:['Renews the IP address','Releases the IP address — may lose network connection','Shows DNS cache','Flushes the ARP table'],ans:1,ex:'ipconfig /release releases the IP address. WARNING: may cause loss of network connectivity. Use /renew to get a new one.'},
+  {q:'Step 5 of troubleshooting is "implement or escalate." Why escalate?',opts:['To blame someone else','Because issues are time-sensitive and someone else may solve it faster','To avoid documentation','Because step 6 comes before step 5'],ans:1,ex:'Escalate when time is critical and someone else can solve it faster. Don\'t let data, money, or service suffer while you struggle.'},
+  {q:'A toner is used to do what?',opts:['Measure voltage in a cable','Trace copper cable through walls to find termination','Test if fiber optic has a break','Check ethernet cable type'],ans:1,ex:'Toner (tone generator) traces copper cables through walls and identifies which cable goes to which port in a 110 block. Two-piece tool.'},
+];
+let fqOrder=[],fqIdx=0,fqC=0,fqW=0,fqAnswered=false;
+function startFQ(){
+  fqStarted=true;
+  fqOrder=fqBank.map((_,i)=>i).sort(()=>Math.random()-.5);
+  fqIdx=0;fqC=0;fqW=0;loadFQ();
+}
+function loadFQ(){
+  fqAnswered=false;
+  const q=fqBank[fqOrder[fqIdx%fqOrder.length]];
+  document.getElementById('fq-prog').style.width=((fqIdx/fqBank.length)*100)+'%';
+  document.getElementById('fq-q').textContent=q.q;
+  const opts=document.getElementById('fq-opts');opts.innerHTML='';
+  document.getElementById('fq-ex').style.display='none';
+  document.getElementById('fq-next').style.display='none';
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');b.className='q-opt';b.textContent=o;
+    b.onclick=()=>{if(fqAnswered)return;fqAnswered=true;
+      if(i===q.ans){b.classList.add('correct');fqC++;document.getElementById('fq-c').textContent='correct: '+fqC;}
+      else{b.classList.add('wrong');opts.children[q.ans].classList.add('correct');fqW++;document.getElementById('fq-w').textContent='wrong: '+fqW;}
+      document.getElementById('fq-ex').textContent=q.ex;document.getElementById('fq-ex').style.display='block';
+      document.getElementById('fq-next').style.display='block';
+    };
+    opts.appendChild(b);
+  });
+}
+function nextFQ(){fqIdx=(fqIdx+1)%fqBank.length;loadFQ();}
+</script>
+</body>
+</html>
