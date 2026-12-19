@@ -20,7 +20,11 @@
     s.c = s.c || {}; s.s = s.s || {}; s.best = s.best || {};
     return s;
   }
-  function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { /* storage off: keep going */ } }
+  function save(s) {
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { /* storage off: keep going */ }
+    // sync.js (if loaded and signed in) copies the change to the cloud
+    try { document.dispatchEvent(new CustomEvent('secplus:saved')); } catch (e) { /* old browser */ }
+  }
 
   // ---------- helpers ----------
   function esc(t) {
@@ -417,7 +421,7 @@
       var ok = oi === 0; // authoring rule: the first choice in the data is the right one
       var k = L.id + ':' + c.id;
       var prev = state.c[k];
-      state.c[k] = { ok: ok, d: L.domain, n: (prev ? prev.n : 0) + 1 };
+      state.c[k] = { ok: ok, d: L.domain, n: (prev ? prev.n : 0) + 1, t: Date.now() }; // t: newest answer wins when devices sync
       Q.results.push({ c: c, ok: ok });
       refreshBest(state); persist();
       stage.querySelectorAll('.choice').forEach(function (b) {
@@ -513,10 +517,23 @@
   }
 
   // ---------- boot ----------
+  // Wait briefly for sync.js to pull cloud progress (it gives up after
+  // 2.5 s, and the page works fine without it).
   document.addEventListener('DOMContentLoaded', function () {
     var hub = document.getElementById('hub');
-    if (hub) renderHub(hub);
     var lesson = document.getElementById('lesson');
-    if (lesson) renderLesson(lesson, lesson.getAttribute('data-src'));
+    var drawn = false;
+    var wait = window.SecplusSync && window.SecplusSync.ready ? window.SecplusSync.ready : Promise.resolve();
+    wait.then(function () {
+      drawn = true;
+      if (hub) renderHub(hub);
+      if (lesson) renderLesson(lesson, lesson.getAttribute('data-src'));
+    });
+    document.addEventListener('secplus:remote-changed', function (e) {
+      if (!drawn) return;
+      if (hub) renderHub(hub);
+      // A lesson keeps its in-memory place; reload only right after signing in.
+      else if (lesson && e.detail && e.detail.reason === 'signin') location.reload();
+    });
   });
 })();

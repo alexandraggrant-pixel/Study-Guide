@@ -241,3 +241,19 @@ details.coverage > summary, .deeper details.more > summary { list-style: none; g
 details.coverage > summary::-webkit-details-marker, .deeper details.more > summary::-webkit-details-marker { display: none; }
 details.coverage > summary::before, .deeper details.more > summary::before { content: '▸'; display: inline-block; transition: transform 0.15s ease; }
 details.coverage[open] > summary::before, .deeper details.more[open] > summary::before { transform: rotate(90deg); }
+
+/* ---------- progress sync bar (sync.js) ---------- */
+.sync-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+  margin: 0 64px 24px 0;  /* right gap keeps clear of the theme toggle */
+  padding: 10px 14px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  font-size: 15px; color: var(--ink-soft);
+}
+.sync-bar:empty { display: none; }
+.sync-bar .sync-text { flex: 1 1 240px; }
+.sync-bar .sync-state { color: var(--ink); font-weight: 700; }
+.sync-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; border: 2px solid var(--ink-soft); }
+.sync-dot.on { background: var(--ok); border-color: var(--ok); }
+.sync-bar .sync-btn { font-size: 15px; padding: 8px 14px; min-height: 44px; }
+.sync-bar .sync-btn.quiet { border-color: var(--border); }
