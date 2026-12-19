@@ -14,9 +14,21 @@
 
   applyTheme(currentTheme());
 
+  // No saved choice yet: keep following the device's light/dark setting live.
+  try {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var follow = function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem(STORAGE_KEY); } catch (err) {}
+      if (!saved) applyTheme(e.matches ? 'dark' : 'light');
+    };
+    if (mq.addEventListener) mq.addEventListener('change', follow);
+    else if (mq.addListener) mq.addListener(follow);
+  } catch (err) {}
+
   toggle.addEventListener('click', function () {
     var next = currentTheme() === 'dark' ? 'light' : 'dark';
-    localStorage.setItem(STORAGE_KEY, next);
+    try { localStorage.setItem(STORAGE_KEY, next); } catch (err) {}
     applyTheme(next);
   });
 })();

@@ -9,34 +9,37 @@
 @import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Lexend:wght@400;500;600;700&display=swap');
 
 :root {
-  /* base surface */
-  --bg: #FAF7F2;
-  --surface: #FFFFFF;
-  --border: #E4DFD6;
-  --ink: #2B2A28;
-  --ink-soft: #635F58;
+  /* base surface — neutral palette matched to the Certiport Networking hub */
+  --bg: #F7F7F5;
+  --surface: #EFEFEC;
+  --border: #D8D8D0;
+  --border-strong: #C8C8BE;
+  --ink: #1A1A18;
+  --ink-soft: #4A4A44;   /* 7.7:1 on surface */
 
-  /* class accents — matched to each class's Outlook calendar category */
-  --c-cfs: #2E6B2E;   /* forest green      — CFS 200 */
+  /* class accents — matched to each class's Outlook calendar category.
+     Lightness tuned (hue kept) so each passes AA as text on --surface
+     and on its own 16% tint. */
+  --c-cfs: #2D692D;   /* forest green      — CFS 200 */
   --c-cj:  #8C2F2F;   /* dark red / brick  — CJ 200 */
-  --c-mth: #A85A2E;   /* rust / burnt orange — MTH 130 */
+  --c-mth: #8C4B26;   /* rust / burnt orange — MTH 130 */
   --c-the: #5B4E96;   /* indigo / purple   — THE 112 */
-  --c-soc: #8F6A0C;   /* mustard gold (deepened from Outlook's #B8860B for AA text contrast) — SOC 200H */
-  --c-uni: #4A7A9D;   /* steel blue        — UNI 100 */
+  --c-soc: #75570A;   /* mustard gold (deepened from Outlook's #B8860B for AA text contrast) — SOC 200H */
+  --c-uni: #3A607C;   /* steel blue        — UNI 100 */
 
   /* field manual accents — permanent, not tied to a semester */
-  --c-linux:  #1F6F6B; /* deep teal — Linux field manual */
+  --c-linux:  #1C6561; /* deep teal — Linux field manual */
   --c-python: #8A3A6E; /* plum      — Python field manual */
 
   /* certification accents — permanent, not tied to a semester */
-  --c-sec: #23408E;    /* navy — Security+ SY0-701 (9.6:1 on surface) */
-  --c-net: #4A5568;    /* slate — Certiport IT Specialist: Networking (7.5:1 on surface) */
+  --c-sec: #23408E;    /* navy — Security+ SY0-701 (8.3:1 on surface) */
+  --c-net: #4A5568;    /* slate — Certiport IT Specialist: Networking (6.5:1 on surface) */
 
   /* foreground color for text/icons sitting on top of a solid accent fill */
   --on-accent: #FFFFFF;
 
-  --radius: 14px;
-  --shadow: 0 1px 2px rgba(43,42,40,0.04), 0 6px 20px rgba(43,42,40,0.06);
+  --radius: 10px;
+  --shadow: none;     /* flat cards, like the Certiport hub */
 }
 
 /* ---------- dark mode ----------
@@ -45,28 +48,29 @@
    against a near-black surface and still passes AA against --on-accent
    as a button fill. */
 :root[data-theme="dark"] {
-  --bg: #161514;
-  --surface: #201F1B;
-  --border: #3A382F;
-  --ink: #F0ECE3;
-  --ink-soft: #B8B3A6;
+  --bg: #1A1A18;
+  --surface: #252522;
+  --border: #383830;
+  --border-strong: #484840;
+  --ink: #F0F0E8;
+  --ink-soft: #B0B0A0;   /* 7.0:1 on surface */
 
-  --c-cfs: #5FA35F;
-  --c-cj:  #D2685F;
-  --c-mth: #D98A54;
-  --c-the: #9086C9;
+  --c-cfs: #77B177;
+  --c-cj:  #DE8F89;
+  --c-mth: #DC9361;
+  --c-the: #A59DD3;
   --c-soc: #D9A83D;
   --c-uni: #7DAEC9;
 
   --c-linux:  #5BB8B2;
-  --c-python: #D07FB4;
+  --c-python: #D58CBC;
 
-  --c-sec: #8FA8EE;    /* 7.1:1 on dark surface, 7.7:1 under --on-accent */
-  --c-net: #A9B6C8;    /* 8.0:1 on dark surface, 8.8:1 under --on-accent */
+  --c-sec: #8FA8EE;    /* 6.6:1 on dark surface, 7.7:1 under --on-accent */
+  --c-net: #A9B6C8;    /* 7.5:1 on dark surface, 8.8:1 under --on-accent */
 
   --on-accent: #17161B;
 
-  --shadow: 0 1px 2px rgba(0,0,0,0.35), 0 6px 20px rgba(0,0,0,0.5);
+  --shadow: none;
 }
 
 * { box-sizing: border-box; }
@@ -153,10 +157,10 @@ a { color: inherit; }
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-left: 6px solid var(--accent, var(--ink));
+  border-left: 4px solid var(--accent, var(--ink));
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 22px 22px 20px;
+  padding: 20px 20px 18px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -181,13 +185,11 @@ a { color: inherit; }
 .code-badge {
   font-family: 'Lexend', sans-serif;
   font-weight: 700;
-  font-size: 15px;
-  letter-spacing: 0.03em;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--accent, var(--ink));
-  background: color-mix(in srgb, var(--accent, var(--ink)) 16%, var(--surface));
   display: inline-block;
-  padding: 4px 10px;
-  border-radius: 999px;
   width: fit-content;
 }
 
@@ -205,13 +207,14 @@ a { color: inherit; }
   font-weight: 600;
   font-size: 15px;
   text-decoration: none;
-  color: var(--on-accent);
-  background: var(--accent, var(--ink));
-  padding: 11px 16px;
-  border-radius: 10px;
-  transition: filter 0.15s ease;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  padding: 10px 16px;
+  border-radius: 999px;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
-.open-btn:hover { filter: brightness(1.08); }
+.open-btn:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
 footer.note {
   margin-top: 56px;
@@ -262,7 +265,7 @@ footer.note {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   background: var(--surface);
   color: var(--ink);
   cursor: pointer;
@@ -307,7 +310,7 @@ footer.note {
   margin-top: 28px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-left: 6px solid var(--accent, var(--ink));
+  border-left: 4px solid var(--accent, var(--ink));
   border-radius: var(--radius);
   padding: 22px 24px;
 }
